@@ -34,27 +34,27 @@
     },
     pt: {
       nextAttn: "Próximo: Conectar pistas →",
-      nextPred: "Próximo: Prever a próxima →",
+      nextPred: "Próximo: Prever a próxima palavra →",
       backTok: "Voltar ao passo 1 ↺",
       takeTokens:
-        "Modelo ilustrativo: palavras comuns ficam inteiras, enquanto nomes longos, terminações ou emojis viram pedaços menores numerados.",
+        "Exemplo ilustrativo: palavras comuns ficam inteiras, enquanto nomes próprios, terminações ou emojis são divididos em pedaços menores com um número.",
       takeAttnDefault:
-        "Pesos ilustrativos: a IA descobre o sentido de palavras ambíguas jogando um holofote nas palavras-pista da frase.",
+        "Pesos ilustrativos: a IA entende palavras ambíguas prestando atenção nas pistas espalhadas pelo resto da frase.",
       takePredSafe:
-        "O modo Seguro escolhe quase sempre o caminho mais óbvio (~89%) — ótimo para fatos, menos surpreendente em histórias.",
+        "No modo Seguro, a IA quase sempre escolhe o caminho mais óbvio (~89%) — ótimo para fatos, mas menos criativo em histórias.",
       takePredBal:
-        "O modo Equilibrado combina clareza e leve variedade — é assim que chats de IA costumam escrever no dia a dia.",
+        "O modo Equilibrado mistura previsibilidade com um toque de variedade — é assim que a maioria dos chats de IA escreve no dia a dia.",
       takePredWild:
-        "O modo Criativo dá chance real a ideias improváveis (~9%) — bom para inventar, e explica por que a IA às vezes alucina.",
+        "O modo Criativo dá mais espaço para continuações improváveis (~9%) — ótimo para brainstorm, e ajuda a entender por que a IA às vezes inventa coisas.",
       wordOne: "palavra",
       wordMany: "palavras",
       pieceOne: "pedaço",
       pieceMany: "pedaços",
-      tokEmpty: "Digite acima para ver suas palavras divididas em pedaços de IA.",
+      tokEmpty: "Digite algo acima para ver como o texto é dividido em tokens.",
       spaceNote: "␣ espaço",
       doneBadge: "Pronto",
       pickAgain: "Nova frase",
-      pickNext: "Escolher próxima",
+      pickNext: "Sortear próxima",
     },
   };
 
@@ -235,7 +235,7 @@
     pt: [
       {
         id: "suitcase",
-        label: "Grande vs. Pequeno",
+        label: "Grande vs. pequeno",
         words: ["O", "troféu", "não", "coube", "no", "armário", "porque", "ele", "era", "grande", "demais"],
         twistIdx: 9,
         twistLabels: ["grande", "pequeno"],
@@ -245,13 +245,13 @@
           1: { 5: 0.84, 3: 0.08, 9: 0.05, 1: 0.03 },
         },
         explain: [
-          'Por causa de "grande", a IA joga 82% do holofote em "troféu" — sabendo que ele é grande demais para entrar.',
-          'Troque uma única palavra para "pequeno" e o foco salta para "armário" (84%) — agora é o armário que ficou pequeno!',
+          'Por causa de "grande", a IA concentra 82% da atenção em "troféu" — entendendo que é o troféu que não cabe.',
+          'Basta trocar para "pequeno" e a atenção vai para "armário" (84%) — agora é o armário que não tem espaço!',
         ],
       },
       {
         id: "manga",
-        label: "Duplo Sentido",
+        label: "Duplo sentido",
         words: ["Ele", "olhou", "para", "a", "manga", "e", "viu", "que", "estava", "rasgada"],
         twistIdx: 9,
         twistLabels: ["rasgada", "madura"],
@@ -261,13 +261,13 @@
           1: { 9: 0.87, 6: 0.07, 1: 0.06 },
         },
         explain: [
-          '"Rasgada" ilumina "manga" com 86% de força — mostrando à IA que se trata da manga da camisa.',
-          'Mude apenas para "madura" e o holofote de 87% transforma "manga" na fruta na mesma hora!',
+          '"Rasgada" puxa 86% da atenção para "manga" — deixando claro para a IA que é a manga de uma camisa.',
+          'Trocando para "madura", 87% da atenção se conecta à fruta na mesma hora!',
         ],
       },
       {
         id: "sarcasm",
-        label: "Notando Ironia",
+        label: "Pegando ironia",
         words: ["Duas", "horas", "preso", "na", "chuva", "forte,", "ele", "soltou:", "maravilha!"],
         twistIdx: 8,
         twistLabels: ["maravilha!", "finalmente!"],
@@ -277,8 +277,8 @@
           1: { 1: 0.39, 0: 0.29, 2: 0.22, 7: 0.1 },
         },
         explain: [
-          'Ligar "maravilha!" de volta a "preso na chuva forte" revela na hora o tom irônico em vez de elogio literal.',
-          'Ao trocar para "finalmente!", a atenção volta para "Duas horas preso" — indicando alívio real.',
+          'Conectar "maravilha!" a "preso na chuva forte" mostra na hora que é ironia, e não um elogio literal.',
+          'Ao trocar para "finalmente!", o foco vai para "Duas horas preso" — agora soando como alívio de verdade.',
         ],
       },
     ],
@@ -391,12 +391,12 @@
       },
       {
         id: "truth",
-        label: "Como a IA Pensa",
+        label: "Como a IA pensa",
         starter: "Quando perguntam como a IA escreve de verdade, o segredo é",
         steps: [
           [
             [" reconhecer padrões em bilhões de textos", 4.4],
-            [" pesar pistas das palavras anteriores", 3.7],
+            [" cruzar pistas das palavras anteriores", 3.7],
             [" prever um pedacinho provável por vez", 3.0],
             [" improvisar como um músico de jazz", 1.6],
           ],
@@ -408,7 +408,7 @@
           ],
           [
             [" antes de escolher a próxima palavra.", 4.4],
-            [" transformando chances em frases fluidas.", 3.7],
+            [" transformando probabilidades em frases naturais.", 3.7],
             [" construindo a resposta ao vivo.", 3.0],
             [" e torcendo para o chute fazer sentido!", 1.6],
           ],
@@ -416,13 +416,13 @@
       },
       {
         id: "langs",
-        label: "7 Idiomas",
-        starter: "Aprender mais um idioma fica mágico bem no instante em que",
+        label: "7 idiomas",
+        starter: "Aprender um novo idioma fica mágico no instante em que",
         steps: [
           [
             [" uma piada local finalmente faz sentido", 4.4],
             [" você percebe que sonhou em outra língua", 3.7],
-            [" faz um pedido na rua sem travar", 3.0],
+            [" você faz um pedido sem travar", 3.0],
             [" três idiomas se misturam numa frase", 1.6],
           ],
           [
@@ -432,9 +432,9 @@
             [" unindo o jeitinho brasileiro ao humor japonês", 1.6],
           ],
           [
-            [" como quem ganha uma nova lente sobre a vida.", 4.4],
-            [" sem precisar abrir tradutor nenhum.", 3.7],
-            [" uma conversa curiosa de cada vez.", 3.0],
+            [" como se você ganhasse um novo olhar sobre o mundo.", 4.4],
+            [" sem precisar abrir o tradutor.", 3.7],
+            [" uma conversa de cada vez.", 3.0],
             [" provando que curiosidade vence a perfeição.", 1.6],
           ],
         ],
@@ -726,7 +726,7 @@
       const tWord = topTargetIdx != null ? words[Number(topTargetIdx)] : "";
       attnExplain.textContent =
         lang === "pt"
-          ? `Olhando a partir de "${fWord}", o modelo conecta pistas principalmente com "${tWord}" para manter a frase coesa.`
+          ? `A partir de "${fWord}", o modelo se apoia principalmente em "${tWord}" para manter o sentido da frase.`
           : `Looking from "${fWord}", the model connects strongest clues with "${tWord}" to keep the sentence coherent.`;
     } else {
       attnExplain.textContent = sc.explain[state.attnTwist];
