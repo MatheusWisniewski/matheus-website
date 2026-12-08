@@ -16,18 +16,24 @@ function fallback() {
 function webglAvailable() {
   try {
     const c = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    const gl = window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"));
+    if (!gl) return false;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch { return false; }
 }
 
-if (!canvas || !webglAvailable()) {
+const lowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+const use3D = canvas && !reduced && !lowMemory && window.innerWidth >= 760 && webglAvailable();
+
+if (!use3D) {
   fallback();
 } else {
   import("./vendor/three.module.min.js").then(init).catch(fallback);
 }
 
 function init(THREE) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "default" });
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -350,8 +356,17 @@ function init(THREE) {
   let rt;
   const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (!running) render(); }, 120); };
   window.addEventListener("resize", onResize);
-  // the portrait animates in, so re-anchor once fonts/layout settle
+  // the portrait animates in, so re-anchor once fonts/layout and intro animation settle
   window.addEventListener("load", onResize);
   document.fonts?.ready.then(onResize);
   window.addEventListener("langchange", onResize);
+  photo?.closest(".reveal-hero")?.addEventListener("animationend", () => { layout(); if (!running) render(); }, { once: true });
+
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    running = false;
+    io.disconnect();
+    document.documentElement.classList.remove("has-webgl");
+    fallback();
+  }, { once: true });
 }

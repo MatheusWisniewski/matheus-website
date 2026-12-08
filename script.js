@@ -1,7 +1,8 @@
 (() => {
   "use strict";
 
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let prefersReduced = mqReduced.matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
@@ -12,11 +13,15 @@
   const nav = $("#nav");
   const toggle = $("#navToggle");
   const links = $("#navLinks");
+  const mainEl = $("main");
+  const footerEl = $("footer");
 
   const setMenu = (open) => {
     links.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
+    if (mainEl) mainEl.inert = open;
+    if (footerEl) footerEl.inert = open;
   };
   toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
   $$("a", links).forEach((a) => a.addEventListener("click", () => setMenu(false)));
@@ -80,8 +85,6 @@
         if (!e.isIntersecting) return;
         const el = e.target;
         el.classList.add("visible");
-        // language bars
-        if (el.dataset.level) $(".bar i", el).style.width = el.dataset.level + "%";
         // counters
         $$("[data-count]", el).forEach(countUp);
         revealObs.unobserve(el);
@@ -107,38 +110,66 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- Typing effect (localised via i18n.js) ---------- */
-  const phrasesFor = () => (window.I18N ? window.I18N.t("typed") : ["Building UIs for Google AI Studio"]);
+  /* ---------- Typing effect (localised via i18n.js, pauses offscreen) ---------- */
+  const phrasesFor = () => (window.I18N ? window.I18N.t("typed") : ["Building Google AI Studio Build (ai.dev/build)"]);
   const typedEl = $("#typed");
-  if (prefersReduced) {
-    typedEl.textContent = phrasesFor()[0];
-    window.addEventListener("langchange", () => { typedEl.textContent = phrasesFor()[0]; });
-  } else {
-    let phrases = phrasesFor(), pi = 0, ci = 0, deleting = false, timer;
-    const tick = () => {
-      const word = phrases[pi];
-      ci += deleting ? -1 : 1;
-      typedEl.textContent = word.slice(0, ci);
-      let delay = deleting ? 28 : 55 + Math.random() * 45;
-      if (!deleting && ci === word.length) { delay = 1900; deleting = true; }
-      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
-      timer = setTimeout(tick, delay);
-    };
-    timer = setTimeout(tick, 1100);
+  const heroSec = $(".hero");
+  let typedTimer = null;
+  let heroVisible = true;
+  let phrases = phrasesFor(), pi = 0, ci = 0, deleting = false;
+
+  const stopTyping = (showFirst = false) => {
+    clearTimeout(typedTimer);
+    typedTimer = null;
+    if (showFirst && typedEl) typedEl.textContent = phrasesFor()[0];
+  };
+
+  const tickTyped = () => {
+    if (prefersReduced || !heroVisible || !typedEl) { stopTyping(prefersReduced); return; }
+    const word = phrases[pi];
+    ci += deleting ? -1 : 1;
+    typedEl.textContent = word.slice(0, ci);
+    let delay = deleting ? 28 : 55 + Math.random() * 45;
+    if (!deleting && ci === word.length) { delay = 1900; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
+    typedTimer = setTimeout(tickTyped, delay);
+  };
+
+  if (typedEl) {
+    if (prefersReduced) {
+      typedEl.textContent = phrasesFor()[0];
+    } else {
+      typedTimer = setTimeout(tickTyped, 1100);
+    }
+    if (heroSec) {
+      new IntersectionObserver(([e]) => {
+        heroVisible = e.isIntersecting;
+        if (heroVisible && !prefersReduced && !typedTimer) typedTimer = setTimeout(tickTyped, 300);
+        else if (!heroVisible) stopTyping(false);
+      }).observe(heroSec);
+    }
     window.addEventListener("langchange", () => {
-      clearTimeout(timer);
       phrases = phrasesFor(); pi = 0; ci = 0; deleting = false;
+      if (prefersReduced) { stopTyping(true); return; }
+      stopTyping(false);
       typedEl.textContent = "";
-      timer = setTimeout(tick, 250);
+      if (heroVisible) typedTimer = setTimeout(tickTyped, 250);
     });
   }
 
-  /* ---------- "Hello" in his languages ---------- */
+  /* ---------- "Hello" in his languages (pauses offscreen or on click) ---------- */
   const hellos = ["Hello", "Olá", "Bonjour", "Hola", "こんにちは", "Ciao", "Cześć"];
   const helloEl = $("#hello");
-  if (helloEl && !prefersReduced) {
-    let hi = 0;
-    setInterval(() => {
+  const langSec = $("#languages");
+  let helloTimer = null;
+  let helloPaused = false;
+  let langVisible = false;
+  let hi = 0;
+
+  const stopHello = () => { clearInterval(helloTimer); helloTimer = null; };
+  const startHello = () => {
+    if (!helloEl || prefersReduced || helloPaused || !langVisible || helloTimer) return;
+    helloTimer = setInterval(() => {
       helloEl.classList.add("out");
       setTimeout(() => {
         hi = (hi + 1) % hellos.length;
@@ -146,48 +177,47 @@
         helloEl.classList.remove("out");
       }, 450);
     }, 2200);
+  };
+
+  if (helloEl) {
+    helloEl.addEventListener("click", () => {
+      helloPaused = !helloPaused;
+      helloEl.setAttribute("aria-pressed", String(helloPaused));
+      if (helloPaused) stopHello();
+      else startHello();
+    });
+    if (langSec) {
+      new IntersectionObserver(([e]) => {
+        langVisible = e.isIntersecting;
+        if (langVisible) startHello();
+        else stopHello();
+      }).observe(langSec);
+    }
   }
 
-  /* ---------- Card spotlight + tilt ---------- */
+  const onReducedChange = (e) => {
+    prefersReduced = e.matches;
+    if (prefersReduced) {
+      stopTyping(true);
+      stopHello();
+    } else {
+      if (heroVisible && !typedTimer && typedEl) typedTimer = setTimeout(tickTyped, 300);
+      startHello();
+    }
+  };
+  if (mqReduced.addEventListener) mqReduced.addEventListener("change", onReducedChange);
+  else if (mqReduced.addListener) mqReduced.addListener(onReducedChange);
+
+  /* ---------- Subtle card spotlight ---------- */
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePointer) {
-    $$(".card, .skill-card").forEach((card) => {
+    $$(".card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - r.left}px`);
         card.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
     });
-    if (!prefersReduced) {
-      $$(".tilt").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-          if (!card.classList.contains("visible")) return;
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
-        });
-        card.addEventListener("pointerleave", () => (card.style.transform = ""));
-      });
-    }
-
-    const glow = $(".cursor-glow");
-    let gx = 0, gy = 0, tx = 0, ty = 0, gliding = false;
-    // the glow eases toward the pointer, then the loop sleeps until the pointer moves again
-    const follow = () => {
-      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
-      glow.style.transform = `translate(${gx - 260}px, ${gy - 260}px)`;
-      if (Math.hypot(tx - gx, ty - gy) < 0.5) { gliding = false; return; }
-      requestAnimationFrame(follow);
-    };
-    glow.style.left = glow.style.top = "0";
-    glow.style.transform = "translate(-9999px,-9999px)";
-    if (!prefersReduced) {
-      window.addEventListener("pointermove", (e) => {
-        tx = e.clientX; ty = e.clientY;
-        if (!gliding) { gliding = true; requestAnimationFrame(follow); }
-      }, { passive: true });
-    }
   }
 
   /* ---------- 2D neural network canvas (fallback when WebGL is unavailable) ---------- */

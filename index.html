@@ -5,21 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Matheus Wisniewski — Software Engineer @ Google DeepMind</title>
   <meta name="description" content="Matheus Wisniewski — Full Stack Software Engineer at Google DeepMind, building frontier AI interfaces such as Google AI Studio. Engineering AI Studio Build (ai.dev/build) and LLM-as-a-judge eval pipelines in London." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matheuswisniewski.github.io/matheus-website/" />
   <meta property="og:title" content="Matheus Wisniewski — Software Engineer @ Google DeepMind" />
   <meta property="og:description" content="Building the interfaces where people meet frontier AI." />
-  <meta property="og:image" content="assets/matheus.jpg" />
+  <meta property="og:image" content="https://matheuswisniewski.github.io/matheus-website/assets/matheus.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Matheus Wisniewski — Software Engineer @ Google DeepMind" />
+  <meta name="twitter:description" content="Building the interfaces where people meet frontier AI." />
+  <meta name="twitter:image" content="https://matheuswisniewski.github.io/matheus-website/assets/matheus.jpg" />
   <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href="https://matheuswisniewski.github.io/matheus-website/" />
+  <link rel="alternate" hreflang="en" href="https://matheuswisniewski.github.io/matheus-website/?lang=en" />
+  <link rel="alternate" hreflang="pt-BR" href="https://matheuswisniewski.github.io/matheus-website/?lang=pt" />
+  <link rel="alternate" hreflang="x-default" href="https://matheuswisniewski.github.io/matheus-website/" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Matheus Wisniewski",
+      "jobTitle": "Software Engineer",
+      "worksFor": { "@type": "Organization", "name": "Google DeepMind" },
+      "url": "https://matheuswisniewski.github.io/matheus-website/",
+      "image": "https://matheuswisniewski.github.io/matheus-website/assets/matheus.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/matheuswisniewski",
+        "https://github.com/MatheusWisniewski"
+      ],
+      "knowsLanguage": ["Portuguese", "English", "French", "Spanish", "Japanese", "Italian", "Polish"]
+    }
+  </script>
   <script>
-    /* Pick the language before first paint (default English). Mirrors getInitial() in i18n.js. */
+    /* Pick the language before first paint (default English) and gate scroll reveals behind .js. */
     (function () {
       var d = document.documentElement, lang = "en";
+      if ("IntersectionObserver" in window) d.classList.add("js");
       try {
         var q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2), saved = null;
         try { saved = localStorage.getItem("lang"); } catch (e) {}
@@ -43,7 +70,6 @@
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- NAV -->
   <header class="nav" id="nav">
@@ -54,8 +80,6 @@
     <nav class="nav__links" id="navLinks">
       <a href="#about" data-i18n="t1">About</a>
       <a href="#experience" data-i18n="t2">Experience</a>
-      <a href="#skills" data-i18n="t3">Skills</a>
-      <a href="#education" data-i18n="t4">Education</a>
       <a href="#languages" data-i18n="t5">Languages</a>
       <a href="#lab" data-i18n="lab_nav">Lab</a>
       <a href="#contact" class="nav__cta" data-i18n="t6">Get in touch</a>
@@ -63,7 +87,7 @@
     <button class="lang-switch" type="button" aria-label="Switch to Portuguese">
       <span data-lang="en" class="is-active">EN</span><span data-lang="pt">PT</span>
     </button>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" data-i18n-attr="aria-label:a2" aria-expanded="false">
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" data-i18n-attr="aria-label:a2" aria-controls="navLinks" aria-expanded="false">
       <span></span><span></span>
     </button>
     </div>
@@ -86,10 +110,14 @@
             I build the interfaces where people meet frontier AI.
           </p>
           <p class="hero__typed mono reveal-hero" style="--d:0.55s">
-            <span class="prompt">&gt;</span> <span id="typed"></span><span class="caret">▍</span>
+            <span class="prompt">&gt;</span> <span id="typed"></span><span class="caret" aria-hidden="true">▍</span>
           </p>
           <div class="hero__actions reveal-hero" style="--d:0.7s">
-            <a href="#experience" class="btn btn--primary" data-i18n="t10">View my journey</a>
+            <a href="#experience" class="btn btn--primary" data-i18n="t10">See what I build</a>
+            <a href="https://github.com/MatheusWisniewski" target="_blank" rel="noopener" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
             <a href="https://www.linkedin.com/in/matheuswisniewski" target="_blank" rel="noopener" class="btn btn--ghost">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
               LinkedIn
@@ -100,43 +128,11 @@
           <div class="photo-ring">
             <img src="assets/matheus.jpg" alt="Portrait of Matheus Wisniewski" data-i18n-attr="alt:a4" width="600" height="600" />
           </div>
-          <div class="float-chip chip--1 mono">Gemini</div>
-          <div class="float-chip chip--2 mono">AI Studio</div>
-          <div class="float-chip chip--3 mono" data-i18n="t11">London 🇬🇧</div>
         </div>
       </div>
       <a href="#about" class="scroll-hint" aria-label="Scroll down" data-i18n-attr="aria-label:a3">
         <span></span>
       </a>
-    </section>
-
-    <!-- LOGO MARQUEE -->
-    <section class="marquee" aria-label="Organizations I've worked and studied at" data-i18n-attr="aria-label:a5">
-      <p class="marquee__label mono" data-i18n="t12">Where I've built, shipped &amp; studied</p>
-      <div class="marquee__viewport">
-        <div class="marquee__track">
-          <div class="marquee__item"><img src="assets/logos/deepmind.png" alt="Google DeepMind logo" loading="lazy" /><span>Google DeepMind</span></div>
-          <div class="marquee__item"><img src="assets/logos/google.png" alt="Google logo" loading="lazy" /><span>Google</span></div>
-          <div class="marquee__item"><img src="assets/logos/youtube.png" alt="YouTube logo" loading="lazy" /><span>YouTube</span></div>
-          <div class="marquee__item"><img src="assets/logos/ucl.png" alt="UCL logo" loading="lazy" /><span>UCL</span></div>
-          <div class="marquee__item"><img src="assets/logos/luxoft.svg" alt="Luxoft logo" loading="lazy" /><span>Luxoft</span></div>
-          <div class="marquee__item"><img src="assets/logos/james-delivery.png" alt="James Delivery logo" loading="lazy" /><span>James Delivery</span></div>
-          <div class="marquee__item"><img src="assets/logos/furukawa.svg" alt="Furukawa Electric logo" loading="lazy" /><span>Furukawa Electric</span></div>
-          <div class="marquee__item"><img src="assets/logos/institut-optique.svg" alt="Institut d'Optique logo" loading="lazy" /><span>Institut d&#39;Optique</span></div>
-          <div class="marquee__item"><img src="assets/logos/ufpr.svg" alt="UFPR logo" loading="lazy" /><span>UFPR</span></div>
-          <div class="marquee__item"><img src="assets/logos/utfpr.svg" alt="UTFPR logo" loading="lazy" /><span>UTFPR</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/deepmind.png" alt="" loading="lazy" /><span>Google DeepMind</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/google.png" alt="" loading="lazy" /><span>Google</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/youtube.png" alt="" loading="lazy" /><span>YouTube</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/ucl.png" alt="" loading="lazy" /><span>UCL</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/luxoft.svg" alt="" loading="lazy" /><span>Luxoft</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/james-delivery.png" alt="" loading="lazy" /><span>James Delivery</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/furukawa.svg" alt="" loading="lazy" /><span>Furukawa Electric</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/institut-optique.svg" alt="" loading="lazy" /><span>Institut d&#39;Optique</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/ufpr.svg" alt="" loading="lazy" /><span>UFPR</span></div>
-          <div class="marquee__item" aria-hidden="true"><img src="assets/logos/utfpr.svg" alt="" loading="lazy" /><span>UTFPR</span></div>
-        </div>
-      </div>
     </section>
 
     <!-- ABOUT -->
@@ -155,7 +151,7 @@
               Even when tackling highly technical challenges, I connect easily with people and enjoy presenting to large audiences. An entrepreneurial streak keeps me looking for creative ways to solve tough problems.
             </p>
             <p data-i18n="t16">
-              My path spans control &amp; automation engineering, optics, airport systems, fintech dashboards, YouTube partnerships and now generative AI — and next, an <strong>MSc in Integrated Machine Learning Systems at UCL</strong>.
+              My path spans control &amp; automation engineering, optics, airport systems, fintech dashboards, YouTube partnerships and now generative AI — alongside pursuing an <strong>MSc in Integrated Machine Learning Systems at UCL</strong>.
             </p>
             <div class="hobbies">
               <span class="tag" data-i18n="t17">🗣️ Language learning</span>
@@ -276,7 +272,7 @@
                 <span class="date mono">Feb 2017 — Nov 2018</span>
               </div>
               <p data-i18n="t41">Built the internal delivery-operations dashboard, a web and desktop app for partner merchants (orders, finances, menus), and the company's public website.</p>
-              <div class="chips"><span>Angular</span><span>Electron</span><span>TypeScript</span><span>Sass</span><span>Bootstrap</span></div>
+              <div class="chips"><span>Angular</span><span>Electron</span><span>TypeScript</span><span>Sass</span></div>
             </div>
           </li>
 
@@ -284,7 +280,7 @@
             <div class="tl-dot"></div>
             <div class="card">
               <div class="card__top">
-                <div class="logo-tile logo-tile--text" aria-label="CINQ Technologies"><span>CINQ</span></div>
+                <div class="logo-tile logo-tile--text" aria-hidden="true"><span>CINQ</span></div>
                 <div class="card__title">
                   <h3 data-i18n="t42">Software Developer (C++ / iOS)</h3>
                   <p class="company" data-i18n="t43">CINQ Technologies · Curitiba, Brazil</p>
@@ -292,7 +288,7 @@
                 <span class="date mono">Oct 2015 — Feb 2017</span>
               </div>
               <p data-i18n="t44">Developed message-exchange software for airport systems and an iPad baggage-tracking app, working in English-speaking Scrum teams.</p>
-              <div class="chips"><span>C++</span><span>C#</span><span>Objective-C</span><span>MFC</span><span>Cocoa</span></div>
+              <div class="chips"><span>C++</span><span>C#</span><span>Objective-C</span><span>Cocoa</span></div>
             </div>
           </li>
 
@@ -308,7 +304,7 @@
                 <span class="date mono">Aug 2014 — Oct 2015</span>
               </div>
               <p data-i18n="t46">Provided technical support for FTTH (Fiber to the Home) projects across Latin America, created passive optical network diagrams, and built VBA automations.</p>
-              <div class="chips"><span>FTTH</span><span data-i18n="t47">Optical Networks</span><span>VBA</span></div>
+              <div class="chips"><span>FTTH</span><span data-i18n="t47">Optical Networks</span></div>
             </div>
           </li>
 
@@ -328,100 +324,49 @@
             </div>
           </li>
         </ol>
-      </div>
-    </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__index mono">03</span>
-          <h2 data-i18n="t54">Skills &amp; tools</h2>
-        </div>
-        <div class="skills-grid">
-          <div class="skill-card reveal tilt">
-            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path d="M18.5 15c.3 1.5.9 2.2 2.5 2.5-1.6.3-2.2 1-2.5 2.5-.3-1.5-.9-2.2-2.5-2.5 1.6-.3 2.2-1 2.5-2.5z"/></svg></div>
-            <h3 data-i18n="t55">AI &amp; Machine Learning</h3>
-            <p data-i18n="t56">Vibe-coding interfaces, automated LLM-as-a-judge evaluation pipelines for hill-climbing generation quality, and ML data-labeling tooling.</p>
-            <div class="chips"><span>Gemini</span><span>AI Studio Build</span><span data-i18n="t28_eval">LLM Evals</span><span data-i18n="t28">Generative AI</span><span>Python</span></div>
+        <!-- EDUCATION & HONORS (folded below Experience spine) -->
+        <div class="edu-block" id="education">
+          <h3 class="subsection__title reveal" data-i18n="t4">Education</h3>
+          <div class="edu-grid">
+            <article class="edu reveal">
+              <span class="edu__badge mono" data-i18n="t64">In Progress</span>
+              <div class="logo-tile logo-tile--lg logo-tile--bleed"><img src="assets/logos/ucl.png" alt="UCL logo" loading="lazy" /></div>
+              <span class="date mono">2026 — 2028</span>
+              <h4 data-i18n="t65">MSc in Integrated Machine Learning Systems</h4>
+              <p>UCL — University College London</p>
+            </article>
+            <article class="edu reveal">
+              <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/ufpr.svg" alt="UFPR logo" loading="lazy" /></div>
+              <span class="date mono">2017 — 2019</span>
+              <h4 data-i18n="t66">Postgraduate Specialization in Software Engineering</h4>
+              <p>Universidade Federal do Paraná (UFPR)</p>
+            </article>
+            <article class="edu reveal">
+              <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/institut-optique.svg" alt="Institut d'Optique logo" loading="lazy" /></div>
+              <span class="date mono">2013 — 2014</span>
+              <h4 data-i18n="t67">B.E. in Optical Engineering</h4>
+              <p data-i18n="t68">Institut d'Optique · France <span class="muted">— Science Without Borders scholar</span></p>
+            </article>
+            <article class="edu reveal">
+              <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/utfpr.svg" alt="UTFPR logo" loading="lazy" /></div>
+              <span class="date mono">2010 — 2016</span>
+              <h4 data-i18n="t69">B.E. in Control &amp; Automation Engineering</h4>
+              <p data-i18n="t70">Universidade Tecnológica Federal do Paraná (UTFPR) <span class="muted">— Top graduate, class of 2016</span></p>
+            </article>
           </div>
-          <div class="skill-card reveal tilt">
-            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></div>
-            <h3 data-i18n="t57">Front-End &amp; Full Stack</h3>
-            <p data-i18n="t58">End-to-end web platforms and backend pipelines, from high-throughput GenAI studios to financial analytics dashboards.</p>
-            <div class="chips"><span>Angular 2+</span><span>TypeScript</span><span>Kotlin</span><span>Python</span><span>React</span><span>Redux</span><span>HTML/CSS</span><span>Sass</span><span>Electron</span></div>
-          </div>
-          <div class="skill-card reveal tilt">
-            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
-            <h3 data-i18n="t59">Systems &amp; Engineering</h3>
-            <p data-i18n="t60">Roots in control &amp; automation, optics and native software for airport systems.</p>
-            <div class="chips"><span>C++</span><span>C#</span><span>Objective-C</span><span>VBA</span><span data-i18n="t51">Optics</span></div>
-          </div>
-          <div class="skill-card reveal tilt">
-            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.2a5.5 5.5 0 0 1 3 4.8"/></svg></div>
-            <h3 data-i18n="t61">Partnerships &amp; Delivery</h3>
-            <p data-i18n="t62">Leading technical engagements with major media partners and shipping initiatives end-to-end.</p>
-            <div class="chips"><span data-i18n="t63">Technical Management</span><span data-i18n="t35">Data Analysis</span><span>Scrum</span><span>Jira</span><span>Git</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- EDUCATION -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section__head reveal">
-          <span class="section__index mono">04</span>
-          <h2 data-i18n="t4">Education</h2>
-        </div>
-        <div class="edu-grid">
-          <article class="edu reveal">
-            <span class="edu__badge mono" data-i18n="t64">Upcoming</span>
-            <div class="logo-tile logo-tile--lg logo-tile--bleed"><img src="assets/logos/ucl.png" alt="UCL logo" loading="lazy" /></div>
-            <span class="date mono">2026 — 2028</span>
-            <h3 data-i18n="t65">MSc in Integrated Machine Learning Systems</h3>
-            <p>UCL — University College London</p>
-          </article>
-          <article class="edu reveal">
-            <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/ufpr.svg" alt="UFPR logo" loading="lazy" /></div>
-            <span class="date mono">2017 — 2019</span>
-            <h3 data-i18n="t66">Postgraduate Specialization in Software Engineering</h3>
-            <p>Universidade Federal do Paraná (UFPR)</p>
-          </article>
-          <article class="edu reveal">
-            <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/institut-optique.svg" alt="Institut d'Optique logo" loading="lazy" /></div>
-            <span class="date mono">2013 — 2014</span>
-            <h3 data-i18n="t67">B.E. in Optical Engineering</h3>
-            <p data-i18n="t68">Institut d'Optique · France <span class="muted">— Science Without Borders scholar</span></p>
-          </article>
-          <article class="edu reveal">
-            <div class="logo-tile logo-tile--lg logo-tile--wide"><img src="assets/logos/utfpr.svg" alt="UTFPR logo" loading="lazy" /></div>
-            <span class="date mono">2010 — 2016</span>
-            <h3 data-i18n="t69">B.E. in Control &amp; Automation Engineering</h3>
-            <p data-i18n="t70">Universidade Tecnológica Federal do Paraná (UTFPR) <span class="muted">— Top graduate, class of 2016</span></p>
-          </article>
-        </div>
-
-        <div class="awards">
-          <div class="awards__col reveal">
-            <h3 class="awards__title" data-i18n="t71">🏆 Honors &amp; awards</h3>
-            <ul>
-              <li data-i18n="t72">Top graduate of the Control &amp; Automation Engineering class of 2016</li>
-              <li data-i18n="t73">Science Without Borders full-scholarship recipient</li>
-              <li data-i18n="t74">1st place (Group A) — 32nd Japanese Speech Contest of Paraná <span class="muted">(パラナ・スピーチ・コンテスト)</span></li>
-              <li data-i18n="t75">3rd place — Startup Weekend Education Curitiba</li>
-              <li data-i18n="t76">2nd place — Hackathon Copel</li>
-            </ul>
-          </div>
-          <div class="awards__col reveal">
-            <h3 class="awards__title" data-i18n="t77">📜 Certifications</h3>
-            <ul>
-              <li>AI and Society</li>
-              <li>Diplôme Approfondi de Langue Française (DALF C2)</li>
-              <li>Certificate of Proficiency in English (CPE)</li>
-              <li>Learning How to Learn</li>
-              <li>The Science of Well-Being</li>
-            </ul>
+          <div class="awards awards--single">
+            <div class="awards__col reveal">
+              <h4 class="awards__title" data-i18n="t71">🏆 Honors &amp; awards</h4>
+              <ul>
+                <li data-i18n="t72">Top graduate of the Control &amp; Automation Engineering class of 2016</li>
+                <li data-i18n="t73">Science Without Borders full-scholarship recipient</li>
+                <li data-i18n="t74">1st place (Group A) — 32nd Japanese Speech Contest of Paraná <span class="muted">(パラナ・スピーチ・コンテスト)</span></li>
+                <li data-i18n="t75">3rd place — Startup Weekend Education Curitiba</li>
+                <li data-i18n="t76">2nd place — Hackathon Copel</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -431,20 +376,20 @@
     <section class="section" id="languages">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__index mono">05</span>
+          <span class="section__index mono">03</span>
           <h2 data-i18n="t5">Languages</h2>
         </div>
         <p class="hello reveal">
-          <span class="hello__word gradient-text" id="hello">Hello</span>
+          <button type="button" class="hello__word gradient-text" id="hello" aria-pressed="false" aria-label="Pause or resume greeting animation" data-i18n-attr="aria-label:a6">Hello</button>
         </p>
         <div class="lang-grid">
-          <div class="lang reveal" data-level="100"><div class="lang__top"><span data-i18n="t78">Portuguese</span><span class="muted" data-i18n="t79">Native</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="92"><div class="lang__top"><span data-i18n="t80">English</span><span class="muted" data-i18n="t81">Fluent · CPE</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="92"><div class="lang__top"><span data-i18n="t82">French</span><span class="muted" data-i18n="t83">Fluent · DALF C2</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="88"><div class="lang__top"><span data-i18n="t84">Spanish</span><span class="muted" data-i18n="t85">Fluent</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="55"><div class="lang__top"><span data-i18n="t86">Japanese</span><span class="muted" data-i18n="t87">Intermediate · learning</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="25"><div class="lang__top"><span data-i18n="t88">Italian</span><span class="muted" data-i18n="t89">Elementary</span></div><div class="bar"><i></i></div></div>
-          <div class="lang reveal" data-level="25"><div class="lang__top"><span data-i18n="t90">Polish</span><span class="muted" data-i18n="t89">Elementary</span></div><div class="bar"><i></i></div></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t78">Portuguese</span><span class="lang__level mono" data-i18n="t79">Native</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t80">English</span><span class="lang__level mono" data-i18n="t81">Fluent · CPE</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t82">French</span><span class="lang__level mono" data-i18n="t83">Fluent · DALF C2</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t84">Spanish</span><span class="lang__level mono" data-i18n="t85">Fluent</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t86">Japanese</span><span class="lang__level mono" data-i18n="t87">Intermediate · learning</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t88">Italian</span><span class="lang__level mono" data-i18n="t89">Elementary</span></div>
+          <div class="lang reveal"><span class="lang__name" data-i18n="t90">Polish</span><span class="lang__level mono" data-i18n="t89">Elementary</span></div>
         </div>
       </div>
     </section>
@@ -453,10 +398,10 @@
     <section class="section" id="lab">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__index mono">06</span>
+          <span class="section__index mono">04</span>
           <h2 data-i18n="lab_title">How AI Writes</h2>
         </div>
-        <p class="lab-lead reveal" data-i18n="lab_lead">AI doesn't look up pre-written answers — it predicts text one piece at a time. Explore the three steps behind every reply.</p>
+        <p class="lab-lead reveal" data-i18n="lab_lead">Day to day I work on <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link">Google AI Studio Build</a> and LLM-as-a-judge evals — here's an illustrative interactive walkthrough of the three steps behind every AI reply, built for curious non-specialists.</p>
 
         <div class="lab-stage reveal">
           <div class="lab-stage__top">
@@ -479,9 +424,9 @@
 
             <div class="lab-tok-toolbar">
               <div class="lab-chips" id="tokSamples"></div>
-              <div class="lab-seg" role="tablist" aria-label="Display mode" data-i18n-attr="aria-label:lab_view_aria">
-                <button type="button" class="lab-seg__btn is-active" role="tab" aria-selected="true" tabindex="0" data-view="pieces" data-i18n="lab_v_pieces">Pieces</button>
-                <button type="button" class="lab-seg__btn" role="tab" aria-selected="false" tabindex="-1" data-view="numbers" data-i18n="lab_v_nums">AI's Numbers</button>
+              <div class="lab-seg" role="group" aria-label="Display mode" data-i18n-attr="aria-label:lab_view_aria">
+                <button type="button" class="lab-seg__btn is-active" aria-pressed="true" data-view="pieces" data-i18n="lab_v_pieces">Pieces</button>
+                <button type="button" class="lab-seg__btn" aria-pressed="false" data-view="numbers" data-i18n="lab_v_nums">Illustrative IDs</button>
               </div>
             </div>
 
@@ -494,7 +439,7 @@
           <div class="lab-panel" id="labPanelAttn" role="tabpanel" aria-labelledby="labTabAttn" hidden>
             <div class="lab-attn-top">
               <div class="lab-chips" id="attnScenarios"></div>
-              <p class="lab-subhint" data-i18n="lab_attn_prompt">Tap the highlighted word to flip the meaning — or tap any word to move the spotlight</p>
+              <p class="lab-subhint" data-i18n="lab_attn_prompt">Tap the highlighted word to flip the meaning — or tap any word to move the illustrative spotlight</p>
             </div>
 
             <div class="lab-attn-stage" id="attnStage">
@@ -502,17 +447,17 @@
               <div class="lab-attn-words" id="attnWords"></div>
             </div>
 
-            <p class="lab-explain" id="attnExplain"></p>
+            <p class="lab-explain" id="attnExplain" aria-live="polite"></p>
           </div>
 
           <!-- CHAPTER 3: NEXT-WORD PREDICTION -->
           <div class="lab-panel" id="labPanelPredict" role="tabpanel" aria-labelledby="labTabPredict" hidden>
             <div class="lab-pred-top">
               <div class="lab-chips" id="predPrompts"></div>
-              <div class="lab-seg" role="tablist" aria-label="Creativity mood" data-i18n-attr="aria-label:lab_mood_aria">
-                <button type="button" class="lab-seg__btn" role="tab" aria-selected="false" tabindex="-1" data-mood="safe" data-i18n="lab_m_safe">Safe</button>
-                <button type="button" class="lab-seg__btn is-active" role="tab" aria-selected="true" tabindex="0" data-mood="balanced" data-i18n="lab_m_bal">Balanced</button>
-                <button type="button" class="lab-seg__btn" role="tab" aria-selected="false" tabindex="-1" data-mood="wild" data-i18n="lab_m_wild">Wild</button>
+              <div class="lab-seg" role="group" aria-label="Creativity mood" data-i18n-attr="aria-label:lab_mood_aria">
+                <button type="button" class="lab-seg__btn" aria-pressed="false" data-mood="safe" data-i18n="lab_m_safe">Safe</button>
+                <button type="button" class="lab-seg__btn is-active" aria-pressed="true" data-mood="balanced" data-i18n="lab_m_bal">Balanced</button>
+                <button type="button" class="lab-seg__btn" aria-pressed="false" data-mood="wild" data-i18n="lab_m_wild">Wild</button>
               </div>
             </div>
 
@@ -549,6 +494,10 @@
             <a href="mailto:hi@matheuswisniewski.com" data-i18n-attr="href:contact_mailto" class="btn btn--primary">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
               <span data-i18n="contact_email">hi@matheuswisniewski.com</span>
+            </a>
+            <a href="https://github.com/MatheusWisniewski" target="_blank" rel="noopener" class="btn btn--ghost">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
             </a>
             <a href="https://www.linkedin.com/in/matheuswisniewski" target="_blank" rel="noopener" class="btn btn--ghost" data-i18n="t93">Connect on LinkedIn</a>
           </div>

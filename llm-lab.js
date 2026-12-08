@@ -13,15 +13,15 @@
       nextPred: "Next: Guess next word →",
       backTok: "Back to step 1 ↺",
       takeTokens:
-        "Common words stay whole, while longer names, word endings, or emojis split into smaller numbered pieces.",
+        "Illustrative model: common words stay whole, while longer names, endings, or emojis split into smaller numbered pieces.",
       takeAttnDefault:
-        "AI resolves ambiguous words by shining a bright spotlight onto clue words elsewhere in the sentence.",
+        "Illustrative weights: AI resolves ambiguous words by shining a spotlight onto clue words elsewhere in the sentence.",
       takePredSafe:
         "Safe mode sticks to the most obvious continuation (~89%) — great for facts, less surprising for stories.",
       takePredBal:
         "Balanced mode weighs likely phrasing while keeping gentle variety — how everyday AI chat usually writes.",
       takePredWild:
-        "Wild mode boosts rare long-shot guesses (~17%) — fun for brainstorming, and also why AI sometimes invents things.",
+        "Wild mode boosts rare long-shot guesses (~9%) — fun for brainstorming, and also why AI sometimes invents things.",
       wordOne: "word",
       wordMany: "words",
       pieceOne: "token piece",
@@ -37,15 +37,15 @@
       nextPred: "Próximo: Prever a próxima →",
       backTok: "Voltar ao passo 1 ↺",
       takeTokens:
-        "Palavras comuns ficam inteiras, enquanto nomes longos, terminações ou emojis viram pedaços menores numerados.",
+        "Modelo ilustrativo: palavras comuns ficam inteiras, enquanto nomes longos, terminações ou emojis viram pedaços menores numerados.",
       takeAttnDefault:
-        "A IA descobre o sentido de palavras ambíguas jogando um holofote nas palavras-pista da frase.",
+        "Pesos ilustrativos: a IA descobre o sentido de palavras ambíguas jogando um holofote nas palavras-pista da frase.",
       takePredSafe:
         "O modo Seguro escolhe quase sempre o caminho mais óbvio (~89%) — ótimo para fatos, menos surpreendente em histórias.",
       takePredBal:
         "O modo Equilibrado combina clareza e leve variedade — é assim que chats de IA costumam escrever no dia a dia.",
       takePredWild:
-        "O modo Criativo dá chance real a ideias improváveis (~17%) — bom para inventar, e explica por que a IA às vezes alucina.",
+        "O modo Criativo dá chance real a ideias improváveis (~9%) — bom para inventar, e explica por que a IA às vezes alucina.",
       wordOne: "palavra",
       wordMany: "palavras",
       pieceOne: "pedaço",
@@ -518,6 +518,14 @@
     });
   }
 
+  function setActiveToggle(btns, targetBtn) {
+    btns.forEach((b) => {
+      const on = b === targetBtn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   function setStep(stepName) {
     state.step = stepName;
     const btn = stepTabs.find((t) => t.dataset.step === stepName) || stepTabs[0];
@@ -633,11 +641,13 @@
     renderTokenizer(false);
   });
 
-  bindTablist(tokViewTabs, (btn) => {
-    state.tokView = btn.dataset.view;
-    setActiveTab(tokViewTabs, btn);
-    renderTokenizer(false);
-  });
+  tokViewTabs.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.tokView = btn.dataset.view;
+      setActiveToggle(tokViewTabs, btn);
+      renderTokenizer(false);
+    })
+  );
 
   /* ---------- Chapter 2 Rendering (SVG Spotlight Arcs) ---------- */
   function computeFallbackLinks(words, idx) {
@@ -939,6 +949,7 @@
       btn.type = "button";
       btn.className = "lab-pred-bar";
       if (idx === 0) btn.classList.add("is-top");
+      if (done) btn.disabled = true;
 
       const row = document.createElement("span");
       row.className = "lab-pred-bar__row";
@@ -959,23 +970,26 @@
 
       row.append(txt, pct);
       btn.append(row, track);
-      btn.addEventListener("click", () => {
-        if (state.predChunks.length >= pObj.steps.length) state.predChunks = [];
-        state.predChunks.push(item.text.trim());
-        renderPredict();
-      });
+      if (!done) {
+        btn.addEventListener("click", () => {
+          state.predChunks.push(item.text.trim());
+          renderPredict();
+        });
+      }
       predBars.appendChild(btn);
     });
 
     if (state.step === "predict") updateFooter();
   }
 
-  bindTablist(moodTabs, (btn) => {
-    state.mood = btn.dataset.mood;
-    setActiveTab(moodTabs, btn);
-    renderPredict();
-    updateFooter();
-  });
+  moodTabs.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      state.mood = btn.dataset.mood;
+      setActiveToggle(moodTabs, btn);
+      renderPredict();
+      updateFooter();
+    })
+  );
 
   predRollBtn.addEventListener("click", () => {
     const pObj = PRED_PROMPTS[getLang()][state.predPromptIdx] || PRED_PROMPTS[getLang()][0];

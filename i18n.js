@@ -13,20 +13,17 @@
   const PT = {
       "t1": "Sobre",
       "t2": "Experiência",
-      "t3": "Habilidades",
       "t4": "Formação",
       "t5": "Idiomas",
       "t6": "Contato",
       "t7": "<span class=\"pulse-dot\"></span> Engenheiro de Software @ Google DeepMind",
       "t8": "Olá, sou o <span class=\"gradient-text\">Matheus Wisniewski</span>.",
       "t9": "Crio as interfaces onde pessoas e IA de ponta se encontram.",
-      "t10": "Ver minha trajetória",
-      "t11": "Londres 🇬🇧",
-      "t12": "Onde trabalhei, lancei produtos e estudei",
+      "t10": "Ver o que construo",
       "t13": "Sobre mim",
       "t14": "Sou <strong>Engenheiro de Software Full Stack</strong> no <strong>Google DeepMind</strong>, em Londres, onde desenvolvo o <a href=\"https://ai.dev/build\" target=\"_blank\" rel=\"noopener\" class=\"inline-link\">Google AI Studio Build</a> — nossa plataforma de <em>vibe coding</em> que transforma prompts em aplicações completas — e os pipelines de <strong>avaliação com LLM-as-a-judge</strong> que elevam continuamente a qualidade dos apps gerados.",
       "t15": "Mesmo lidando com desafios altamente técnicos, me relaciono muito bem com pessoas e gosto de falar para grandes públicos. Meu lado empreendedor me move a buscar sempre formas criativas de resolver problemas.",
-      "t16": "Minha trajetória passa por engenharia de controle e automação, óptica, sistemas aeroportuários, dashboards para o mercado financeiro, parcerias no YouTube e agora IA generativa — tendo como próximo passo o <strong>mestrado (MSc) em Integrated Machine Learning Systems na UCL</strong>.",
+      "t16": "Minha trajetória passa por engenharia de controle e automação, óptica, sistemas aeroportuários, dashboards para o mercado financeiro, parcerias no YouTube e agora IA generativa — cursando também o <strong>mestrado (MSc) em Integrated Machine Learning Systems na UCL</strong>.",
       "t17": "🗣️ Aprendizado de idiomas",
       "t18": "🧘 Meditação",
       "t19": "📚 Leitura",
@@ -71,17 +68,7 @@
       "t51": "Óptica",
       "t52": "Pesquisa",
       "t53": "Matemática",
-      "t54": "Habilidades e ferramentas",
-      "t55": "IA e Machine Learning",
-      "t56": "Interfaces de vibe coding, pipelines automatizados de avaliação com LLM-as-a-judge (hill climbing de qualidade) e ferramentas de rotulagem de dados para ML.",
-      "t57": "Front-End e Full Stack",
-      "t58": "Plataformas web e pipelines de backend de ponta a ponta, de ambientes de criação com IA generativa a dashboards para o mercado financeiro.",
-      "t59": "Sistemas e Engenharia",
-      "t60": "Base em controle e automação, óptica e software nativo para sistemas aeroportuários.",
-      "t61": "Parcerias e Execução",
-      "t62": "Liderança técnica junto a grandes parceiros de mídia e condução de iniciativas de ponta a ponta.",
-      "t63": "Gestão Técnica",
-      "t64": "Próximo passo",
+      "t64": "Em andamento",
       "t65": "Mestrado (MSc) em Integrated Machine Learning Systems",
       "t66": "Especialização em Engenharia de Software",
       "t67": "Graduação em Engenharia Óptica",
@@ -94,7 +81,6 @@
       "t74": "1º lugar (Grupo A) — 32º Concurso de Oratória em Japonês do Paraná <span class=\"muted\">(パラナ・スピーチ・コンテスト)</span>",
       "t75": "3º lugar — Startup Weekend Education Curitiba",
       "t76": "2º lugar — Hackathon Copel",
-      "t77": "📜 Certificações",
       "t78": "Português",
       "t79": "Nativo",
       "t80": "Inglês",
@@ -116,7 +102,7 @@
       "t94": "Londres, Reino Unido",
       "lab_nav": "Lab",
       "lab_title": "Como a IA Escreve",
-      "lab_lead": "A IA não busca respostas prontas — ela prevê o texto um pedaço por vez. Explore na prática os três passos por trás de cada resposta.",
+      "lab_lead": "No dia a dia trabalho no <a href=\"https://ai.dev/build\" target=\"_blank\" rel=\"noopener\" class=\"inline-link\">Google AI Studio Build</a> e em evals com LLM-as-a-judge — abaixo está um guia interativo ilustrativo dos três passos por trás de cada resposta de IA, feito para curiosos de qualquer área.",
       "lab_modes_aria": "Três passos de como a IA escreve",
       "lab_s1": "1 · Quebrar em pedaços",
       "lab_s2": "2 · Conectar pistas",
@@ -125,8 +111,8 @@
       "lab_tok_ph": "Digite qualquer frase — teste seu nome ou um emoji!",
       "lab_view_aria": "Modo de exibição",
       "lab_v_pieces": "Pedaços",
-      "lab_v_nums": "Números da IA",
-      "lab_attn_prompt": "Toque na palavra em destaque para mudar o sentido — ou em qualquer palavra para mover o holofote",
+      "lab_v_nums": "IDs ilustrativos",
+      "lab_attn_prompt": "Toque na palavra em destaque para mudar o sentido — ou em qualquer palavra para mover o holofote ilustrativo",
       "lab_mood_aria": "Estilo de resposta",
       "lab_m_safe": "Seguro",
       "lab_m_bal": "Equilibrado",
@@ -138,7 +124,7 @@
       "a2": "Alternar menu",
       "a3": "Rolar para baixo",
       "a4": "Foto de Matheus Wisniewski",
-      "a5": "Organizações onde trabalhei e estudei"
+      "a6": "Pausar ou retomar animação de saudação"
   };
 
   const META = {
@@ -165,7 +151,7 @@
         "Building Google AI Studio Build (ai.dev/build)",
         "Hill-climbing app quality via LLM-as-a-judge",
         "Angular · TypeScript · Kotlin · Python",
-        "MSc Integrated ML Systems @ UCL (2026)",
+        "MSc Integrated ML Systems @ UCL",
         "7 languages spoken — currently learning 日本語",
       ],
       switchLabel: "Switch to Portuguese",
@@ -175,7 +161,7 @@
         "Construindo o AI Studio Build (ai.dev/build)",
         "Evals com LLM-as-a-judge e hill climbing",
         "Angular · TypeScript · Kotlin · Python",
-        "Mestrado em Integrated ML Systems @ UCL (2026)",
+        "Mestrado em Integrated ML Systems @ UCL",
         "Falo 7 idiomas — estudando 日本語",
       ],
       switchLabel: "Mudar para inglês",
@@ -183,13 +169,6 @@
   };
 
   const MONTHS = { Jan: "Jan", Feb: "Fev", Mar: "Mar", Apr: "Abr", May: "Mai", Jun: "Jun", Jul: "Jul", Aug: "Ago", Sep: "Set", Oct: "Out", Nov: "Nov", Dec: "Dez" };
-
-  const BR_TIMEZONES = [
-    "America/Sao_Paulo", "America/Bahia", "America/Fortaleza", "America/Recife", "America/Maceio",
-    "America/Belem", "America/Araguaina", "America/Santarem", "America/Manaus", "America/Cuiaba",
-    "America/Campo_Grande", "America/Porto_Velho", "America/Boa_Vista", "America/Rio_Branco",
-    "America/Eirunepe", "America/Noronha",
-  ];
   const ptDate = (s) => s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, (m) => MONTHS[m]).replace("Present", "Atual");
 
   // Snapshot English originals once
@@ -214,17 +193,8 @@
       const saved = localStorage.getItem("lang");
       if (saved === "pt" || saved === "en") return saved;
     } catch {}
-    return looksBrazilian() ? "pt" : "en";
-  }
-
-  // Auto-detect (no network calls): Portuguese browser language, or a Brazilian timezone.
-  function looksBrazilian() {
     const primary = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-    if (primary.startsWith("pt")) return true;
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      return BR_TIMEZONES.includes(tz);
-    } catch { return false; }
+    return primary.startsWith("pt") ? "pt" : "en";
   }
 
   let current = "en";
