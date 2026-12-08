@@ -399,86 +399,76 @@
       <div class="container">
         <div class="section__head reveal">
           <span class="section__index mono">04</span>
-          <h2 data-i18n="lab_title">How AI Writes</h2>
+          <h2 data-i18n="lab_title">The Eval Hill-Climber</h2>
         </div>
-        <p class="lab-lead reveal" data-i18n="lab_lead">Day to day I work on <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link">Google AI Studio Build</a> and LLM-as-a-judge evals — here's an illustrative interactive walkthrough of the three steps behind every AI reply, built for curious non-specialists.</p>
+        <p class="lab-lead reveal" data-i18n="lab_lead">How we hill-climb prompt-to-app quality on <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link">Google AI Studio Build</a>: try the generated micro-app, spot the flaws in <strong>v0</strong>, then step through an <strong>LLM-as-a-judge</strong> rubric to watch it improve.</p>
 
         <div class="lab-stage reveal">
-          <div class="lab-stage__top">
-            <div class="lab-steps" role="tablist" aria-label="Three steps of how AI writes" data-i18n-attr="aria-label:lab_modes_aria">
-              <button type="button" class="lab-step is-active" role="tab" id="labTabTokens" aria-selected="true" aria-controls="labPanelTokens" tabindex="0" data-step="tokens" data-i18n="lab_s1">1 · Split into pieces</button>
-              <button type="button" class="lab-step" role="tab" id="labTabAttn" aria-selected="false" aria-controls="labPanelAttn" tabindex="-1" data-step="attention" data-i18n="lab_s2">2 · Connect clues</button>
-              <button type="button" class="lab-step" role="tab" id="labTabPredict" aria-selected="false" aria-controls="labPanelPredict" tabindex="-1" data-step="predict" data-i18n="lab_s3">3 · Guess next word</button>
+          <div class="lab-toolbar">
+            <div class="lab-prompts" role="group" aria-label="Choose a prompt" data-i18n-attr="aria-label:lab_prompts_aria">
+              <button type="button" class="lab-prompt-btn is-active" aria-pressed="true" data-prompt="timer" data-i18n="lab_p_timer">London Rain Timer</button>
+              <button type="button" class="lab-prompt-btn" aria-pressed="false" data-prompt="cards" data-i18n="lab_p_cards">7-Language Flashcard</button>
+              <button type="button" class="lab-prompt-btn" aria-pressed="false" data-prompt="coffee" data-i18n="lab_p_coffee">Espresso Ratio</button>
+            </div>
+            <div class="lab-seg" role="group" aria-label="Iteration version" data-i18n-attr="aria-label:lab_ver_aria">
+              <button type="button" class="lab-seg__btn is-active mono" aria-pressed="true" data-ver="0">v0</button>
+              <button type="button" class="lab-seg__btn mono" aria-pressed="false" data-ver="1">v1</button>
+              <button type="button" class="lab-seg__btn mono" aria-pressed="false" data-ver="2">v2</button>
             </div>
           </div>
 
-          <!-- CHAPTER 1: TOKENIZER -->
-          <div class="lab-panel" id="labPanelTokens" role="tabpanel" aria-labelledby="labTabTokens">
-            <div class="lab-tok-top">
-              <label class="lab-field-label" for="tokInput" data-i18n="lab_tok_label">Type anything — try your name or an emoji:</label>
-              <div class="lab-tok-input-row">
-                <input id="tokInput" class="lab-input mono" type="text" maxlength="85" autocomplete="off" spellcheck="false" placeholder="Type anything — try your name or an emoji!" data-i18n-attr="placeholder:lab_tok_ph" />
-                <span class="lab-counter mono" id="tokStats">6 words → 9 token pieces</span>
+          <p class="lab-prompt-line mono"><span class="prompt">&gt;</span> <span id="labPromptText"></span></p>
+
+          <div class="lab-grid">
+            <!-- LEFT: LIVE INTERACTIVE MICRO-APP -->
+            <div class="lab-preview" id="labPreviewWrap">
+              <div class="lab-preview__bar">
+                <span class="lab-ver-badge mono" id="labVerBadge">v0 · Raw</span>
+                <span class="lab-preview__hint" data-i18n="lab_try_hint">Interactive — try clicking inside</span>
               </div>
+              <div class="lab-preview__body" id="labAppMount"></div>
             </div>
 
-            <div class="lab-tok-toolbar">
-              <div class="lab-chips" id="tokSamples"></div>
-              <div class="lab-seg" role="group" aria-label="Display mode" data-i18n-attr="aria-label:lab_view_aria">
-                <button type="button" class="lab-seg__btn is-active" aria-pressed="true" data-view="pieces" data-i18n="lab_v_pieces">Pieces</button>
-                <button type="button" class="lab-seg__btn" aria-pressed="false" data-view="numbers" data-i18n="lab_v_nums">Illustrative IDs</button>
+            <!-- RIGHT: LLM-AS-A-JUDGE RUBRIC -->
+            <div class="lab-judge">
+              <div class="lab-judge__head">
+                <span class="lab-judge__label mono" data-i18n="lab_judge_label">LLM-as-a-Judge Rubric</span>
+                <span class="lab-score mono" id="labScore" aria-live="polite">48 / 100</span>
               </div>
-            </div>
 
-            <div class="lab-tok-stage">
-              <div class="lab-tok-list" id="tokList"></div>
-            </div>
-          </div>
-
-          <!-- CHAPTER 2: ATTENTION SPOTLIGHT -->
-          <div class="lab-panel" id="labPanelAttn" role="tabpanel" aria-labelledby="labTabAttn" hidden>
-            <div class="lab-attn-top">
-              <div class="lab-chips" id="attnScenarios"></div>
-              <p class="lab-subhint" data-i18n="lab_attn_prompt">Tap the highlighted word to flip the meaning — or tap any word to move the illustrative spotlight</p>
-            </div>
-
-            <div class="lab-attn-stage" id="attnStage">
-              <svg class="lab-attn-svg" id="attnSvg" aria-hidden="true"></svg>
-              <div class="lab-attn-words" id="attnWords"></div>
-            </div>
-
-            <p class="lab-explain" id="attnExplain" aria-live="polite"></p>
-          </div>
-
-          <!-- CHAPTER 3: NEXT-WORD PREDICTION -->
-          <div class="lab-panel" id="labPanelPredict" role="tabpanel" aria-labelledby="labTabPredict" hidden>
-            <div class="lab-pred-top">
-              <div class="lab-chips" id="predPrompts"></div>
-              <div class="lab-seg" role="group" aria-label="Creativity mood" data-i18n-attr="aria-label:lab_mood_aria">
-                <button type="button" class="lab-seg__btn" aria-pressed="false" data-mood="safe" data-i18n="lab_m_safe">Safe</button>
-                <button type="button" class="lab-seg__btn is-active" aria-pressed="true" data-mood="balanced" data-i18n="lab_m_bal">Balanced</button>
-                <button type="button" class="lab-seg__btn" aria-pressed="false" data-mood="wild" data-i18n="lab_m_wild">Wild</button>
+              <div class="lab-metrics">
+                <div class="lab-metric">
+                  <div class="lab-metric__top"><span data-i18n="lab_m_logic">Logic &amp; Edge Cases</span><span class="mono" id="labValLogic">45</span></div>
+                  <div class="lab-bar"><i id="labBarLogic"></i></div>
+                </div>
+                <div class="lab-metric">
+                  <div class="lab-metric__top"><span data-i18n="lab_m_ux">UX Craft</span><span class="mono" id="labValUx">42</span></div>
+                  <div class="lab-bar"><i id="labBarUx"></i></div>
+                </div>
+                <div class="lab-metric">
+                  <div class="lab-metric__top"><span data-i18n="lab_m_a11y">Accessibility</span><span class="mono" id="labValA11y">56</span></div>
+                  <div class="lab-bar"><i id="labBarA11y"></i></div>
+                </div>
               </div>
-            </div>
 
-            <div class="lab-sentence-box" id="predSentence"></div>
+              <p class="lab-critique" id="labCritique" aria-live="polite"></p>
 
-            <div class="lab-pred-bars" id="predBars"></div>
-
-            <div class="lab-pred-actions">
-              <span class="lab-subhint" data-i18n="lab_pred_hint">Click any guess above to add it — or let the AI roll the dice</span>
-              <div class="lab-pred-btns">
-                <button type="button" class="lab-reset mono" id="predReset" data-i18n="lab_pred_reset">Restart</button>
-                <button type="button" class="btn btn--primary lab-roll-btn" id="predRoll">
-                  <span data-i18n="lab_pred_roll">Pick next piece</span> <span aria-hidden="true">→</span>
-                </button>
+              <div class="lab-cal">
+                <span class="lab-cal__label" data-i18n="lab_cal_q">Agree with the judge?</span>
+                <div class="lab-cal__btns" role="group" aria-label="Human calibration" data-i18n-attr="aria-label:lab_cal_aria">
+                  <button type="button" class="lab-cal__btn" data-vote="up" aria-pressed="false" data-i18n="lab_cal_yes">Agree</button>
+                  <button type="button" class="lab-cal__btn" data-vote="down" aria-pressed="false" data-i18n="lab_cal_no">Disagree</button>
+                </div>
               </div>
+              <p class="lab-cal__note" id="labCalNote" aria-live="polite"></p>
+
+              <button type="button" class="btn btn--primary lab-climb-btn" id="labClimbBtn">Hill-climb to v1 →</button>
             </div>
           </div>
 
           <div class="lab-footer">
-            <p class="lab-takeaway" id="labTakeaway"></p>
-            <button type="button" class="lab-next mono" id="labNextStep">Next: Connect clues →</button>
+            <p class="lab-disclaimer" data-i18n="lab_disclaimer">Illustrative eval snapshot — curated offline rubric &amp; micro-apps (no live model).</p>
+            <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link mono lab-out" data-i18n="lab_cta_out">Try the real thing at ai.dev/build ↗</a>
           </div>
         </div>
       </div>
