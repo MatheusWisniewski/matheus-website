@@ -10,8 +10,8 @@
     en: {
       badges: ["v0 · Raw", "v1 · Fixed", "v2 · Polished"],
       climb: ["Hill-climb to v1 →", "Hill-climb to v2 →", "Replay from v0 ↺"],
-      calUp: "Matches judge — human & rubric aligned.",
-      calDown: "Disagreement logged — why we calibrate LLM judges against humans.",
+      calUp: "Matches judge. Human and rubric aligned.",
+      calDown: "Disagreement logged. This is why we calibrate LLM judges against humans.",
       start: "Start", pause: "Pause", reset: "Reset", focus: "25m Focus", tea: "5m Tea",
       rainIdle: "Rainy afternoon · ready", rainRun: "Rainy afternoon · focusing", rainPaused: "Paused",
       tapFlip: "Tap to flip", nextCard: "Next →", gotIt: "Got it ✓", mastered: "mastered",
@@ -21,8 +21,8 @@
     pt: {
       badges: ["v0 · Rascunho", "v1 · Corrigido", "v2 · Polido"],
       climb: ["Evoluir para v1 →", "Evoluir para v2 →", "Rever desde a v0 ↺"],
-      calUp: "Alinhado com o juiz — rubrica calibrada.",
-      calDown: "Divergência registrada — é por isso que calibramos juízes com humanos.",
+      calUp: "Alinhado com o juiz. Rubrica calibrada.",
+      calDown: "Divergência registrada. É por isso que calibramos juízes com humanos.",
       start: "Iniciar", pause: "Pausar", reset: "Zerar", focus: "25m Foco", tea: "5m Chá",
       rainIdle: "Tarde chuvosa · pronto", rainRun: "Tarde chuvosa · em foco", rainPaused: "Pausado",
       tapFlip: "Toque para virar", nextCard: "Próximo →", gotIt: "Acertei ✓", mastered: "dominados",
@@ -106,8 +106,8 @@
         {
           scores: [84, 76, 80],
           critique: {
-            en: "Proper label, clamped 10–30g dose, and Ristretto/Classic/Lungo presets eliminate invalid states. Next: add shot time and visual ratio bar.",
-            pt: "Rótulo acessível, dose limitada entre 10–30g e opções Ristretto/Clássico/Lungo eliminam erros. Falta tempo de extração e barra visual.",
+            en: "Proper label, clamped 14–22g dose, and Ristretto/Classic/Lungo presets eliminate invalid states. Next: add shot time and visual ratio bar.",
+            pt: "Rótulo acessível, dose limitada entre 14–22g e opções Ristretto/Clássico/Lungo eliminam erros. Falta tempo de extração e barra visual.",
           },
         },
         {
@@ -149,7 +149,36 @@
     [document.getElementById("labValA11y"), document.getElementById("labBarA11y")],
   ];
 
-  const state = { prompt: "timer", ver: 0, vote: null };
+  const VALID_PROMPTS = new Set(Object.keys(SCENARIOS));
+  const readUrlState = () => {
+    try {
+      const p = new URLSearchParams(location.search);
+      const pr = p.get("prompt");
+      const vr = Number(p.get("v"));
+      return {
+        prompt: pr && VALID_PROMPTS.has(pr) ? pr : "timer",
+        ver: vr === 0 || vr === 1 || vr === 2 ? vr : 0,
+      };
+    } catch {
+      return { prompt: "timer", ver: 0 };
+    }
+  };
+  const syncUrl = () => {
+    try {
+      const url = new URL(location.href);
+      if (state.prompt === "timer" && state.ver === 0) {
+        url.searchParams.delete("prompt");
+        url.searchParams.delete("v");
+      } else {
+        url.searchParams.set("prompt", state.prompt);
+        url.searchParams.set("v", String(state.ver));
+      }
+      history.pushState(null, "", url);
+    } catch {}
+  };
+
+  const initial = readUrlState();
+  const state = { prompt: initial.prompt, ver: initial.ver, vote: null };
   let cleanupApp = null;
   let pulseTimer = null;
 
@@ -177,7 +206,7 @@
     const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     appMount.innerHTML = `
       <div class="ma-app ${ver === 2 ? "ma-app--v2" : ""}">
-        ${ver === 2 ? `<div class="ma-presets"><button type="button" class="ma-pill is-on" data-m="25">${t.focus}</button><button type="button" class="ma-pill" data-m="5">${t.tea}</button></div>` : ""}
+        ${ver === 2 ? `<div class="ma-presets"><button type="button" class="ma-pill is-on" aria-pressed="true" data-m="25">${t.focus}</button><button type="button" class="ma-pill" aria-pressed="false" data-m="5">${t.tea}</button></div>` : ""}
         <div class="ma-clock mono" id="maClock">${fmt(left)}</div>
         ${ver === 2 ? `<div class="ma-prog"><i id="maProgFill" style="width:100%"></i></div><p class="ma-status mono" id="maStatus" aria-live="polite">${t.rainIdle}</p>` : ""}
         <div class="ma-row">
@@ -219,7 +248,11 @@
       b.addEventListener("click", () => {
         clearAll(); active = false;
         total = Number(b.dataset.m) * 60; left = total;
-        appMount.querySelectorAll(".ma-pill").forEach((p) => p.classList.toggle("is-on", p === b));
+        appMount.querySelectorAll(".ma-pill").forEach((p) => {
+          const on = p === b;
+          p.classList.toggle("is-on", on);
+          p.setAttribute("aria-pressed", String(on));
+        });
         sync();
       })
     );
@@ -275,7 +308,7 @@
   function mountCoffee(ver, lang) {
     const t = UI[lang];
     if (ver === 0) {
-      appMount.innerHTML = `<div class="ma-raw"><input type="number" class="ma-raw__in" id="maRawDose" value="18" /><div class="ma-raw__num" id="maRawOut">36g</div></div>`;
+      appMount.innerHTML = `<div class="ma-raw"><input type="number" inputmode="decimal" aria-label="${t.doseLabel}" class="ma-raw__in" id="maRawDose" value="18" /><div class="ma-raw__num" id="maRawOut">36g</div></div>`;
       const inp = appMount.querySelector("#maRawDose");
       const out = appMount.querySelector("#maRawOut");
       inp.addEventListener("input", () => { out.textContent = `${parseFloat(inp.value) * 2}g`; });
@@ -290,7 +323,7 @@
     let dose = 18, styleIdx = 1;
     appMount.innerHTML = `
       <div class="ma-app ${ver === 2 ? "ma-app--v2" : ""}">
-        <div class="ma-presets">${t.styles.map((s, i) => `<button type="button" class="ma-pill ${i === 1 ? "is-on" : ""}" data-si="${i}">${s}</button>`).join("")}</div>
+        <div class="ma-presets">${t.styles.map((s, i) => `<button type="button" class="ma-pill ${i === 1 ? "is-on" : ""}" aria-pressed="${i === 1 ? "true" : "false"}" data-si="${i}">${s}</button>`).join("")}</div>
         <div class="ma-slider-row">
           <label for="maDose">${t.doseLabel}</label>
           <span class="mono" id="maDoseVal">18g</span>
@@ -327,7 +360,11 @@
     appMount.querySelectorAll(".ma-pill").forEach((b) =>
       b.addEventListener("click", () => {
         styleIdx = Number(b.dataset.si);
-        appMount.querySelectorAll(".ma-pill").forEach((p) => p.classList.toggle("is-on", p === b));
+        appMount.querySelectorAll(".ma-pill").forEach((p) => {
+          const on = p === b;
+          p.classList.toggle("is-on", on);
+          p.setAttribute("aria-pressed", String(on));
+        });
         draw();
       })
     );
@@ -410,9 +447,11 @@
 
   promptBtns.forEach((b) =>
     b.addEventListener("click", () => {
+      if (state.prompt === b.dataset.prompt && state.ver === 0) return;
       state.prompt = b.dataset.prompt;
       state.ver = 0;
       state.vote = null;
+      syncUrl();
       render();
     })
   );
@@ -420,9 +459,11 @@
   verBtns.forEach((b) =>
     b.addEventListener("click", () => {
       const next = Number(b.dataset.ver);
+      if (next === state.ver) return;
       const upgraded = next > state.ver;
       state.ver = next;
       state.vote = null;
+      syncUrl();
       render({ pulse: upgraded });
     })
   );
@@ -431,6 +472,7 @@
     const upgraded = state.ver < 2;
     state.ver = (state.ver + 1) % 3;
     state.vote = null;
+    syncUrl();
     render({ pulse: upgraded });
   });
 
@@ -440,6 +482,14 @@
       renderCal();
     })
   );
+
+  window.addEventListener("popstate", () => {
+    const next = readUrlState();
+    state.prompt = next.prompt;
+    state.ver = next.ver;
+    state.vote = null;
+    render();
+  });
 
   window.addEventListener("langchange", () => render());
   render();

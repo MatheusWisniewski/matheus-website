@@ -16,17 +16,24 @@
   const mainEl = $("main");
   const footerEl = $("footer");
 
-  const setMenu = (open) => {
+  const setMenu = (open, { returnFocus = false } = {}) => {
     links.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
     if (mainEl) mainEl.inert = open;
     if (footerEl) footerEl.inert = open;
+    if (open) links.querySelector("a")?.focus();
+    else if (returnFocus) toggle.focus();
   };
-  toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  toggle.addEventListener("click", () => {
+    const opening = !links.classList.contains("open");
+    setMenu(opening, { returnFocus: !opening });
+  });
+  links.addEventListener("click", (e) => {
+    if (e.target === links) setMenu(false, { returnFocus: true });
+  });
   $$("a", links).forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); toggle.focus(); }
+    if (e.key === "Escape" && links.classList.contains("open")) setMenu(false, { returnFocus: true });
   });
   window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => {
     if (e.matches && links.classList.contains("open")) setMenu(false);
@@ -37,10 +44,9 @@
   const activeObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) {
-          navMap.forEach((a) => a.classList.remove("active"));
-          navMap.get(e.target.id)?.classList.add("active");
-        }
+        if (!e.isIntersecting) return;
+        navMap.forEach((a) => a.classList.remove("active"));
+        navMap.get(e.target.id)?.classList.add("active");
       });
     },
     { rootMargin: "-45% 0px -50% 0px" }
@@ -67,113 +73,53 @@
   }, { passive: true });
   onScroll();
 
-  /* ---------- Reveal on scroll (with stagger) ---------- */
+  /* ---------- Reveal on scroll (with tight stagger) ---------- */
   const groups = new Map();
   $$(".reveal").forEach((el) => {
     const parent = el.parentElement;
     const idx = groups.get(parent) ?? 0;
     groups.set(parent, idx + 1);
-    el.style.setProperty("--stagger", `${Math.min(idx, 6) * 0.08}s`);
+    el.style.setProperty("--stagger", `${Math.min(idx, 4) * 0.04}s`);
   });
 
   const revealObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        const el = e.target;
-        el.classList.add("visible");
-        // counters
-        $$("[data-count]", el).forEach(countUp);
-        revealObs.unobserve(el);
+        e.target.classList.add("visible");
+        revealObs.unobserve(e.target);
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
   );
   $$(".reveal").forEach((el) => revealObs.observe(el));
 
-  function countUp(el) {
-    const target = +el.dataset.count;
-    const suffix = el.dataset.suffix || "";
-    // calendar years (e.g. 2024) are dates, not quantities: show them as-is
-    if (prefersReduced || target >= 1900) { el.textContent = target + suffix; return; }
-    const dur = 1600;
-    const t0 = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - k, 4);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* ---------- Typing effect (localised via i18n.js, pauses offscreen) ---------- */
-  const phrasesFor = () => (window.I18N ? window.I18N.t("typed") : ["Building Google AI Studio Build (ai.dev/build)"]);
-  const typedEl = $("#typed");
-  const heroSec = $(".hero");
-  let typedTimer = null;
-  let heroVisible = true;
-  let phrases = phrasesFor(), pi = 0, ci = 0, deleting = false;
-
-  const stopTyping = (showFirst = false) => {
-    clearTimeout(typedTimer);
-    typedTimer = null;
-    if (showFirst && typedEl) typedEl.textContent = phrasesFor()[0];
-  };
-
-  const tickTyped = () => {
-    if (prefersReduced || !heroVisible || !typedEl) { stopTyping(prefersReduced); return; }
-    const word = phrases[pi];
-    ci += deleting ? -1 : 1;
-    typedEl.textContent = word.slice(0, ci);
-    let delay = deleting ? 28 : 55 + Math.random() * 45;
-    if (!deleting && ci === word.length) { delay = 1900; deleting = true; }
-    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
-    typedTimer = setTimeout(tickTyped, delay);
-  };
-
-  if (typedEl) {
-    if (prefersReduced) {
-      typedEl.textContent = phrasesFor()[0];
-    } else {
-      typedTimer = setTimeout(tickTyped, 1100);
-    }
-    if (heroSec) {
-      new IntersectionObserver(([e]) => {
-        heroVisible = e.isIntersecting;
-        if (heroVisible && !prefersReduced && !typedTimer) typedTimer = setTimeout(tickTyped, 300);
-        else if (!heroVisible) stopTyping(false);
-      }).observe(heroSec);
-    }
-    window.addEventListener("langchange", () => {
-      phrases = phrasesFor(); pi = 0; ci = 0; deleting = false;
-      if (prefersReduced) { stopTyping(true); return; }
-      stopTyping(false);
-      typedEl.textContent = "";
-      if (heroVisible) typedTimer = setTimeout(tickTyped, 250);
-    });
-  }
-
-  /* ---------- "Hello" in his languages (pauses offscreen or on click) ---------- */
+  /* ---------- "Hello" in his languages (pauses offscreen, on focus, or on click) ---------- */
   const hellos = ["Hello", "Olá", "Bonjour", "Hola", "こんにちは", "Ciao", "Cześć"];
   const helloEl = $("#hello");
   const langSec = $("#languages");
   let helloTimer = null;
+  let helloSwapTimer = null;
   let helloPaused = false;
+  let helloFocused = false;
   let langVisible = false;
   let hi = 0;
 
-  const stopHello = () => { clearInterval(helloTimer); helloTimer = null; };
+  const stopHello = () => {
+    clearInterval(helloTimer); helloTimer = null;
+    clearTimeout(helloSwapTimer); helloSwapTimer = null;
+    helloEl?.classList.remove("out");
+  };
   const startHello = () => {
-    if (!helloEl || prefersReduced || helloPaused || !langVisible || helloTimer) return;
+    if (!helloEl || prefersReduced || helloPaused || helloFocused || !langVisible || helloTimer) return;
     helloTimer = setInterval(() => {
       helloEl.classList.add("out");
-      setTimeout(() => {
+      helloSwapTimer = setTimeout(() => {
         hi = (hi + 1) % hellos.length;
         helloEl.textContent = hellos[hi];
         helloEl.classList.remove("out");
-      }, 450);
-    }, 2200);
+      }, 220);
+    }, 2400);
   };
 
   if (helloEl) {
@@ -183,6 +129,8 @@
       if (helloPaused) stopHello();
       else startHello();
     });
+    helloEl.addEventListener("focus", () => { helloFocused = true; stopHello(); });
+    helloEl.addEventListener("blur", () => { helloFocused = false; startHello(); });
     if (langSec) {
       new IntersectionObserver(([e]) => {
         langVisible = e.isIntersecting;
@@ -194,13 +142,8 @@
 
   const onReducedChange = (e) => {
     prefersReduced = e.matches;
-    if (prefersReduced) {
-      stopTyping(true);
-      stopHello();
-    } else {
-      if (heroVisible && !typedTimer && typedEl) typedTimer = setTimeout(tickTyped, 300);
-      startHello();
-    }
+    if (prefersReduced) stopHello();
+    else startHello();
   };
   if (mqReduced.addEventListener) mqReduced.addEventListener("change", onReducedChange);
   else if (mqReduced.addListener) mqReduced.addListener(onReducedChange);

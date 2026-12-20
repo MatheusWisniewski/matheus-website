@@ -4,11 +4,11 @@ Personal website of **Matheus Wisniewski**, Software Engineer @ Google DeepMind.
 
 A static, dependency-free site (HTML + CSS + vanilla JS) featuring:
 
-- A **Three.js "neural core"** hero: a breathing network of neurons orbiting the portrait, with signals firing along synapses (falls back to a 2D canvas when WebGL is unavailable).
-- Company & university logos, an infinite logo marquee and an animated experience timeline.
-- Scroll-reveal animations, typing effect, count-up stats, card spotlight/tilt and a multilingual "Hello".
-- `EN / PT-BR` language switch (`?lang=pt|en` URL support, `localStorage` persistence, and automatic Portuguese selection for visitors with a `pt*` browser language or Brazilian timezone, defaulting to English).
-- Fully responsive layout and `prefers-reduced-motion` support.
+- A **Three.js "neural core"** hero orbiting the portrait on capable desktops, with an automatic lightweight 2D canvas fallback for mobile, low-memory, or non-WebGL browsers.
+- Experience timeline (anchoring the current Google DeepMind role), folded Education & Honors, and Languages section with a pauseable multilingual greeting.
+- Interactive **Eval Hill-Climber** lab (`#lab`): 3 live vanilla-DOM micro-apps (*London Rain Timer*, *7-Language Flashcard*, *Espresso Ratio*) evolving across `v0 → v1 → v2` alongside an illustrative LLM-as-a-judge rubric and human calibration toggle, synced to URL history.
+- `EN / PT-BR` language switch (`?lang=pt|en` URL support, `localStorage` persistence, and automatic Portuguese selection for `pt*` browser languages or Brazilian timezones, defaulting to English).
+- Responsive layout, keyboard navigation, skip link, and `prefers-reduced-motion` support.
 
 ## Run locally
 

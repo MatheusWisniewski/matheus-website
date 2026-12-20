@@ -356,11 +356,10 @@ function init(THREE) {
   let rt;
   const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (!running) render(); }, 120); };
   window.addEventListener("resize", onResize);
-  // the portrait animates in, so re-anchor once fonts/layout and intro animation settle
+  // re-anchor once fonts/layout settle
   window.addEventListener("load", onResize);
   document.fonts?.ready.then(onResize);
   window.addEventListener("langchange", onResize);
-  photo?.closest(".reveal-hero")?.addEventListener("animationend", () => { layout(); if (!running) render(); }, { once: true });
 
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();

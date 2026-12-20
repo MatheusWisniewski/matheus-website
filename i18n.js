@@ -11,14 +11,15 @@
   "use strict";
 
   const PT = {
+      "skip_link": "Ir para o conteúdo",
       "t1": "Sobre",
       "t2": "Experiência",
       "t4": "Formação",
       "t5": "Idiomas",
       "t6": "Contato",
       "t7": "Engenheiro de Software · Google DeepMind",
-      "t8": "Olá, sou o <span class=\"accent-text\">Matheus Wisniewski</span>.",
-      "t9": "Construo as interfaces que conectam pessoas à IA de ponta.",
+      "t8": "Olá, sou o Matheus Wisniewski.",
+      "t9": "Desenvolvendo o Google AI Studio Build e pipelines de avaliação com LLM-as-a-judge em Londres.",
       "t10": "Conhecer meu trabalho",
       "t13": "Sobre mim",
       "t14": "Sou <strong>Engenheiro de Software Full Stack</strong> no <strong>Google DeepMind</strong>, em Londres, onde desenvolvo o <a href=\"https://ai.dev/build\" target=\"_blank\" rel=\"noopener\" class=\"inline-link\">Google AI Studio Build</a>, nossa plataforma de <em>vibe coding</em> que transforma prompts em aplicações completas, e os pipelines de <strong>avaliação com LLM-as-a-judge</strong> que melhoram continuamente a qualidade dos apps gerados.",
@@ -94,7 +95,7 @@
       "t88": "Italiano",
       "t89": "Básico",
       "t90": "Polonês",
-      "t91": "Vamos construir algo <span class=\"accent-text\">inteligente</span>.",
+      "t91": "Vamos construir algo inteligente.",
       "t92": "Seja para falar de IA, produto ou bater um papo em qualquer um dos sete idiomas, é só me escrever.",
       "contact_mailto": "mailto:oi@matheuswisniewski.com",
       "contact_email": "oi@matheuswisniewski.com",
@@ -108,7 +109,7 @@
       "lab_p_cards": "Flashcard de 7 idiomas",
       "lab_p_coffee": "Proporção de espresso",
       "lab_ver_aria": "Versão da iteração",
-      "lab_try_hint": "Interativo — clique dentro para testar",
+      "lab_try_hint": "Clique dentro para testar",
       "lab_judge_label": "Rubrica LLM-as-a-Judge",
       "lab_m_logic": "Lógica e edge cases",
       "lab_m_ux": "Acabamento de UX",
@@ -137,7 +138,7 @@
       title: "Matheus Wisniewski — Engenheiro de Software @ Google DeepMind",
       description: "Matheus Wisniewski — Engenheiro de Software Full Stack no Google DeepMind, em Londres. Desenvolvendo o Google AI Studio Build (ai.dev/build) e pipelines de avaliação com LLM-as-a-judge.",
       ogTitle: "Matheus Wisniewski — Engenheiro de Software @ Google DeepMind",
-      ogDescription: "Construindo as interfaces que conectam pessoas à IA de ponta.",
+      ogDescription: "Desenvolvendo o Google AI Studio Build e pipelines de avaliação com LLM-as-a-judge em Londres.",
       htmlLang: "pt-BR",
     },
   };
@@ -145,23 +146,9 @@
   // Dynamic strings consumed by script.js
   const DYN = {
     en: {
-      typed: [
-        "Building Google AI Studio Build (ai.dev/build)",
-        "Hill-climbing app quality via LLM-as-a-judge",
-        "Angular · TypeScript · Kotlin · Python",
-        "MSc Integrated ML Systems @ UCL",
-        "7 languages spoken — currently learning 日本語",
-      ],
       switchLabel: "Switch to Portuguese",
     },
     pt: {
-      typed: [
-        "Desenvolvendo o Google AI Studio Build (ai.dev/build)",
-        "Melhorando apps gerados com LLM-as-a-judge",
-        "Angular · TypeScript · Kotlin · Python",
-        "Mestrado em Integrated ML Systems @ UCL",
-        "Falo 7 idiomas — aprendendo 日本語",
-      ],
       switchLabel: "Mudar para inglês",
     },
   };
