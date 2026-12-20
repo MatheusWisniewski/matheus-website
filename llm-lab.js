@@ -17,6 +17,8 @@
       tapFlip: "Tap to flip", nextCard: "Next →", gotIt: "Got it ✓", mastered: "mastered",
       doseLabel: "Coffee dose (g)", yieldLabel: "Yield", timeLabel: "Est. shot",
       styles: ["Ristretto 1:1.5", "Classic 1:2", "Lungo 1:3"],
+      kmLabel: "Distance (km)", spliceLabel: "Splices", lossLabel: "Total loss", budgetLabel: "Budget",
+      linkOk: "✓ Link OK", linkOver: "⚠ Over budget", marginWord: "margin",
     },
     pt: {
       badges: ["v0 · Rascunho", "v1 · Corrigido", "v2 · Polido"],
@@ -28,6 +30,8 @@
       tapFlip: "Toque para virar", nextCard: "Próximo →", gotIt: "Acertei ✓", mastered: "dominados",
       doseLabel: "Dose de café (g)", yieldLabel: "Extração", timeLabel: "Tempo est.",
       styles: ["Ristretto 1:1.5", "Clássico 1:2", "Lungo 1:3"],
+      kmLabel: "Distância (km)", spliceLabel: "Fusões", lossLabel: "Perda total", budgetLabel: "Orçamento",
+      linkOk: "✓ Link OK", linkOver: "⚠ Acima do limite", marginWord: "de margem",
     },
   };
 
@@ -53,10 +57,10 @@
           },
         },
         {
-          scores: [98, 96, 97],
+          scores: [92, 90, 91],
           critique: {
-            en: "Clean state guard, smooth progress indicator, quick Focus/Tea presets, and accessible status updates. Ready to ship.",
-            pt: "Estado protegido, barra de progresso clara, atalhos de Foco/Chá e status acessível. Pronto para ir ao ar.",
+            en: "PASS: single-interval lock holds under rapid clicks; aria-live announces state changes; presets reset cleanly. Caveat: no audio or tab-title alert at 00:00.",
+            pt: "PASS: trava de intervalo único resiste a cliques rápidos; aria-live anuncia mudanças de estado; atalhos zeram corretamente. Ressalva: sem alerta sonoro ou no título da aba ao zerar.",
           },
         },
       ],
@@ -82,10 +86,10 @@
           },
         },
         {
-          scores: [96, 97, 95],
+          scores: [90, 92, 91],
           critique: {
-            en: "Keyboard-accessible flip state, pronunciation hints for Japanese and Polish, and lightweight mastery tracking with zero clutter.",
-            pt: "Virada acessível por teclado, dica de pronúncia em japonês e polonês e contador leve de domínio sem poluição visual.",
+            en: "PASS: keyboard-accessible flip state, pronunciation cues for Japanese/Polish, and mastery counter. Caveat: mastery state resets on reload.",
+            pt: "PASS: virada acessível por teclado, pronúncia em japonês e polonês e contador de domínio. Ressalva: o progresso zera ao recarregar a página.",
           },
         },
       ],
@@ -111,10 +115,51 @@
           },
         },
         {
-          scores: [99, 97, 98],
+          scores: [93, 91, 90],
           critique: {
-            en: "Zero invalid states, tactile dose slider with realistic extraction windows, and an immediate visual dose-to-yield proportion.",
-            pt: "Zero estados inválidos, controle tátil de dose com janela realista de extração e proporção visual imediata.",
+            en: "PASS: clamped 14–22g input prevents NaN/negative yields; visual ratio bar updates live. Caveat: shot-time ranges are static per preset, not grind-adjusted.",
+            pt: "PASS: dose limitada entre 14–22g evita NaN ou extração negativa; barra de proporção atualiza ao vivo. Ressalva: janelas de tempo são fixas por preset, sem ajuste de moagem.",
+          },
+        },
+      ],
+    },
+    fiber: {
+      prompt: {
+        en: "Build an FTTH optical fiber loss-budget checker (max 28 dB)",
+        pt: "Crie um verificador de perda óptica FTTH (limite de 28 dB)",
+      },
+      versions: [
+        {
+          scores: [44, 42, 52],
+          critique: {
+            en: "Unlabelled inputs accept empty values (producing NaN dB) and show raw attenuation with no 28 dB link-budget verdict.",
+            pt: "Campos sem rótulo aceitam valores vazios (gerando NaN dB) e mostram só a atenuação bruta, sem indicar se passou de 28 dB.",
+          },
+        },
+        {
+          scores: [90, 95, 91],
+          badgeOverride: { en: "v1 · Judge fooled?", pt: "v1 · Juiz enganado?" },
+          critique: {
+            en: "Polished sliders, clean dark styling, and an always-visible green Link OK badge make the tool feel reliable. Looks ready to ship.",
+            pt: "Controles polidos, visual limpo e selo verde Link OK sempre visível deixam a ferramenta confiável. Parece pronta para publicar.",
+          },
+          calOverride: {
+            up: {
+              en: "Look closer at 85 km + 4 splices: loss is 30.2 dB (> 28 dB limit), yet the badge stays green 'Link OK'. Judges often over-reward polish.",
+              pt: "Repare em 85 km + 4 fusões: a perda é 30,2 dB (> 28 dB), mas o selo segue verde 'Link OK'. Juízes costumam premiar demais o visual.",
+            },
+            down: {
+              en: "Good catch! At 30.2 dB (> 28 dB), the status stays hardcoded 'Link OK'. Surface polish fooled the judge — human calibration catches it.",
+              pt: "Boa leitura! Em 30,2 dB (> 28 dB), o status segue fixo como 'Link OK'. O acabamento enganou o juiz — a calibração humana pegou a falha.",
+            },
+          },
+        },
+        {
+          scores: [92, 91, 90],
+          badgeOverride: { en: "v2 · Calibrated", pt: "v2 · Calibrado" },
+          critique: {
+            en: "PASS (post-calibration): loss <= 28 dB check flips status with text + icon + color (30.2 dB now flags Over budget). Caveat: fixed 0.35 dB/km (1310 nm) only.",
+            pt: "PASS (pós-calibração): checagem <= 28 dB alterna status com texto, ícone e cor (30,2 dB agora alerta Acima do limite). Ressalva: usa apenas 0,35 dB/km fixo (1310 nm).",
           },
         },
       ],
@@ -372,14 +417,102 @@
     return null;
   }
 
+  function mountFiber(ver, lang) {
+    const t = UI[lang];
+    const calcLoss = (km, sp) => Math.round((km * 35 + sp * 10) / 10) / 10;
+    const fmtLoss = (n) => (lang === "pt" ? n.toFixed(1).replace(".", ",") : n.toFixed(1));
+    const budget = 28;
+
+    if (ver === 0) {
+      appMount.innerHTML = `<div class="ma-raw">
+        <div class="ma-row">
+          <input type="number" inputmode="decimal" aria-label="${t.kmLabel}" class="ma-raw__in" id="maRawKm" value="85" />
+          <input type="number" inputmode="numeric" aria-label="${t.spliceLabel}" class="ma-raw__in" id="maRawSp" value="4" />
+        </div>
+        <div class="ma-raw__num" id="maRawLoss">${fmtLoss(calcLoss(85, 4))} dB</div>
+      </div>`;
+      const kmIn = appMount.querySelector("#maRawKm");
+      const spIn = appMount.querySelector("#maRawSp");
+      const out = appMount.querySelector("#maRawLoss");
+      const drawRaw = () => {
+        const val = calcLoss(parseFloat(kmIn.value), parseFloat(spIn.value));
+        out.textContent = Number.isNaN(val) ? "NaN dB" : `${fmtLoss(val)} dB`;
+      };
+      kmIn.addEventListener("input", drawRaw);
+      spIn.addEventListener("input", drawRaw);
+      return null;
+    }
+
+    let km = 85, splices = 4;
+    appMount.innerHTML = `
+      <div class="ma-app ${ver === 2 ? "ma-app--v2" : ""}">
+        <span class="ma-badge ma-badge--ok mono" id="maFiberBadge" aria-live="polite">${t.linkOk}</span>
+        <div class="ma-slider-row">
+          <label for="maKm">${t.kmLabel}</label>
+          <span class="mono" id="maKmVal">85 km</span>
+        </div>
+        <input id="maKm" class="ma-range" type="range" min="10" max="100" step="1" value="85" />
+        <div class="ma-slider-row">
+          <label for="maSp">${t.spliceLabel}</label>
+          <span class="mono" id="maSpVal">4</span>
+        </div>
+        <input id="maSp" class="ma-range" type="range" min="0" max="20" step="1" value="4" />
+        <div class="ma-yield-grid">
+          <div><span class="ma-mini">${t.lossLabel}</span><strong class="mono" id="maLossVal">30.2 dB</strong></div>
+          <div><span class="ma-mini">${t.budgetLabel}</span><strong class="mono">${budget} dB</strong></div>
+        </div>
+        <div class="ma-meter" aria-hidden="true"><i id="maFiberFill"></i></div>
+      </div>`;
+
+    const kmIn = appMount.querySelector("#maKm");
+    const spIn = appMount.querySelector("#maSp");
+    const kmVal = appMount.querySelector("#maKmVal");
+    const spVal = appMount.querySelector("#maSpVal");
+    const lossVal = appMount.querySelector("#maLossVal");
+    const badge = appMount.querySelector("#maFiberBadge");
+    const fill = appMount.querySelector("#maFiberFill");
+
+    const draw = () => {
+      const loss = calcLoss(km, splices);
+      const diff = Math.abs(budget - loss);
+      const over = loss > budget;
+      kmVal.textContent = `${km} km`;
+      spVal.textContent = String(splices);
+      lossVal.textContent = `${fmtLoss(loss)} dB`;
+      fill.style.width = `${Math.min(100, (loss / 36) * 100)}%`;
+
+      if (ver === 1) {
+        // Intentional v1 bug: polished UI hardcodes green Link OK even above 28 dB.
+        badge.className = "ma-badge ma-badge--ok mono";
+        badge.textContent = t.linkOk;
+        fill.className = "is-ok";
+      } else {
+        badge.className = `ma-badge ${over ? "ma-badge--warn" : "ma-badge--ok"} mono`;
+        badge.textContent = over
+          ? `${t.linkOver} (+${fmtLoss(diff)} dB)`
+          : `${t.linkOk} (+${fmtLoss(diff)} dB ${t.marginWord})`;
+        fill.className = over ? "is-warn" : "is-ok";
+      }
+    };
+
+    kmIn.addEventListener("input", () => { km = Number(kmIn.value); draw(); });
+    spIn.addEventListener("input", () => { splices = Number(spIn.value); draw(); });
+    draw();
+    return null;
+  }
+
   function renderCal() {
-    const ui = UI[getLang()];
+    const lang = getLang();
+    const ui = UI[lang];
+    const v = SCENARIOS[state.prompt].versions[state.ver];
     calBtns.forEach((b) => {
       const on = b.dataset.vote === state.vote;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-pressed", String(on));
     });
-    calNoteEl.textContent = state.vote === "up" ? ui.calUp : state.vote === "down" ? ui.calDown : "";
+    if (state.vote === "up") calNoteEl.textContent = v.calOverride?.up?.[lang] || ui.calUp;
+    else if (state.vote === "down") calNoteEl.textContent = v.calOverride?.down?.[lang] || ui.calDown;
+    else calNoteEl.textContent = "";
   }
 
   /* ---------- Render Orchestration ---------- */
@@ -401,7 +534,7 @@
     });
 
     promptTextEl.textContent = sc.prompt[lang];
-    verBadge.textContent = ui.badges[state.ver];
+    verBadge.textContent = v.badgeOverride?.[lang] || ui.badges[state.ver];
     verBadge.dataset.v = String(state.ver);
 
     const avg = Math.round((v.scores[0] + v.scores[1] + v.scores[2]) / 3);
@@ -419,6 +552,7 @@
     if (cleanupApp) { cleanupApp(); cleanupApp = null; }
     if (state.prompt === "timer") cleanupApp = mountTimer(state.ver, lang);
     else if (state.prompt === "cards") cleanupApp = mountCards(state.ver, lang);
+    else if (state.prompt === "fiber") cleanupApp = mountFiber(state.ver, lang);
     else cleanupApp = mountCoffee(state.ver, lang);
 
     if (pulse) {
