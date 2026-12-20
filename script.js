@@ -47,14 +47,11 @@
   );
   sections.forEach((s) => activeObs.observe(s));
 
-  /* ---------- Scroll progress + timeline fill ---------- */
-  const progress = $(".scroll-progress");
+  /* ---------- Nav scroll state + timeline fill ---------- */
   const timeline = $(".timeline");
   let ticking = false;
   const onScroll = () => {
     const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    progress.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
     nav.classList.toggle("scrolled", h.scrollTop > 20);
 
     if (timeline) {
@@ -208,18 +205,6 @@
   if (mqReduced.addEventListener) mqReduced.addEventListener("change", onReducedChange);
   else if (mqReduced.addListener) mqReduced.addListener(onReducedChange);
 
-  /* ---------- Subtle card spotlight ---------- */
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (finePointer) {
-    $$(".card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-  }
-
   /* ---------- 2D neural network canvas (fallback when WebGL is unavailable) ---------- */
   window.startNeural2D = () => {
   const canvas = $("#neural");
@@ -228,7 +213,7 @@
   const ctx = canvas.getContext("2d");
   let W, H, DPR, nodes = [], pulses = [];
   const mouse = { x: -9999, y: -9999 };
-  const colors = ["79,140,255", "155,114,255", "232,111,193"];
+  const colors = ["59,130,246", "96,165,250", "147,197,253"];
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -282,7 +267,7 @@
       // connections to cursor
       const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
       if (md < 180) {
-        ctx.strokeStyle = `rgba(155,114,255,${(1 - md / 180) * 0.5})`;
+        ctx.strokeStyle = `rgba(96,165,250,${(1 - md / 180) * 0.45})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
     }

@@ -40,7 +40,7 @@ function init(THREE) {
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0, 10);
 
-  const PALETTE = [new THREE.Color("#4f8cff"), new THREE.Color("#9b72ff"), new THREE.Color("#e86fc1")];
+  const PALETTE = [new THREE.Color("#3b82f6"), new THREE.Color("#60a5fa"), new THREE.Color("#93c5fd")];
   const isSmall = () => window.innerWidth < 760;
 
   /* ---------------- Shared shader chunks ---------------- */

@@ -394,6 +394,20 @@
   }
 
   /* ---------- Events ---------- */
+  const bindArrows = (btns) => {
+    btns.forEach((b, i) => {
+      b.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const next = btns[(i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length];
+        next.focus();
+        next.click();
+      });
+    });
+  };
+  bindArrows(promptBtns);
+  bindArrows(verBtns);
+
   promptBtns.forEach((b) =>
     b.addEventListener("click", () => {
       state.prompt = b.dataset.prompt;
