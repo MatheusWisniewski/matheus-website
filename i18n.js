@@ -18,9 +18,9 @@
       "t5": "Idiomas",
       "t6": "Contato",
       "t7": "Engenheiro de Software · Google DeepMind",
-      "t8": "Olá, sou o Matheus Wisniewski.",
+      "t8": "Olá, sou o <span class=\"nowrap\">Matheus Wisniewski.</span>",
       "t9": "Construindo as interfaces onde pessoas encontram IA de fronteira: o Google AI Studio Build e os juízes de LLM que avaliam seus apps.",
-      "t10": "Veja o que eu construo",
+      "t10": "Meu trabalho",
       "t13": "Sobre mim",
       "t14": "Passei minha carreira na fronteira entre sinais complexos do mundo real e sistemas que precisam interpretá-los — de ressonância de plásmons em Curitiba e óptica na França a sistemas aeroportuários, fintech na Cracóvia e os maiores parceiros do YouTube no Reino Unido.",
       "t16": "Hoje, no <strong>Google DeepMind</strong> em Londres, desenvolvo o <a href=\"https://ai.dev/build\" target=\"_blank\" rel=\"noopener\" class=\"inline-link\">Google AI Studio Build</a> e as avaliações com <strong>LLM-as-a-judge</strong> que ensinam modelos a reconhecer bom software, enquanto curso o <strong>mestrado (MSc) em Integrated Machine Learning Systems na UCL</strong>.",
@@ -113,7 +113,8 @@
       "a1": "Voltar ao topo",
       "a2": "Abrir ou fechar menu",
       "a4": "Foto de Matheus Wisniewski",
-      "a6": "Pausar ou retomar animação de saudação"
+      "a6": "Pausar ou retomar animação de saudação",
+      "copy_email": "Copiar e-mail"
   };
 
   const META = {
@@ -137,9 +138,13 @@
   const DYN = {
     en: {
       switchLabel: "Switch to Portuguese",
+      copyEmail: "Copy email",
+      copied: "Copied ✓",
     },
     pt: {
       switchLabel: "Mudar para inglês",
+      copyEmail: "Copiar e-mail",
+      copied: "Copiado ✓",
     },
   };
 

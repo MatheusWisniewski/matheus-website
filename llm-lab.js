@@ -185,6 +185,7 @@
   const verBadge = document.getElementById("labVerBadge");
   const appMount = document.getElementById("labAppMount");
   const scoreEl = document.getElementById("labScore");
+  const deltaEl = document.getElementById("labDelta");
   const critiqueEl = document.getElementById("labCritique");
   const calNoteEl = document.getElementById("labCalNote");
   const climbBtn = document.getElementById("labClimbBtn");
@@ -226,6 +227,11 @@
   const state = { prompt: initial.prompt, ver: initial.ver, vote: null };
   let cleanupApp = null;
   let pulseTimer = null;
+  let prevPrompt = null;
+  let prevAvg = null;
+  let prevScores = null;
+  let odometerRaf = null;
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Micro-App Renderers (100% Interactive Vanilla DOM) ---------- */
   function mountTimer(ver, lang) {
@@ -513,6 +519,8 @@
     if (state.vote === "up") calNoteEl.textContent = v.calOverride?.up?.[lang] || ui.calUp;
     else if (state.vote === "down") calNoteEl.textContent = v.calOverride?.down?.[lang] || ui.calDown;
     else calNoteEl.textContent = "";
+    const caught = state.prompt === "fiber" && state.ver === 1 && state.vote === "down";
+    critiqueEl.classList.toggle("is-caught", caught);
   }
 
   /* ---------- Render Orchestration ---------- */
@@ -538,12 +546,48 @@
     verBadge.dataset.v = String(state.ver);
 
     const avg = Math.round((v.scores[0] + v.scores[1] + v.scores[2]) / 3);
-    scoreEl.textContent = `${avg} / 100`;
+    const samePrompt = prevPrompt === state.prompt && prevAvg !== null;
     scoreEl.dataset.tier = avg >= 90 ? "high" : avg >= 70 ? "mid" : "low";
-    v.scores.forEach((val, i) => {
-      bars[i][0].textContent = String(val);
-      bars[i][1].style.width = `${val}%`;
-    });
+
+    if (odometerRaf) { cancelAnimationFrame(odometerRaf); odometerRaf = null; }
+
+    if (deltaEl) {
+      if (samePrompt && avg !== prevAvg) {
+        const d = avg - prevAvg;
+        deltaEl.textContent = d > 0 ? `+${d}` : String(d);
+        deltaEl.className = `lab-delta mono is-show ${d > 0 ? "lab-delta--up" : "lab-delta--down"}`;
+      } else if (!samePrompt) {
+        deltaEl.textContent = "";
+        deltaEl.className = "lab-delta mono";
+      }
+    }
+
+    v.scores.forEach((val, i) => { bars[i][1].style.width = `${val}%`; });
+
+    if (samePrompt && !reducedMotion() && (avg !== prevAvg || v.scores.some((val, i) => val !== prevScores[i]))) {
+      const fromAvg = prevAvg;
+      const fromScores = prevScores.slice();
+      const start = performance.now();
+      const dur = 220;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        scoreEl.textContent = `${Math.round(fromAvg + (avg - fromAvg) * e)} / 100`;
+        v.scores.forEach((val, i) => {
+          bars[i][0].textContent = String(Math.round(fromScores[i] + (val - fromScores[i]) * e));
+        });
+        if (t < 1) odometerRaf = requestAnimationFrame(tick);
+        else odometerRaf = null;
+      };
+      odometerRaf = requestAnimationFrame(tick);
+    } else {
+      scoreEl.textContent = `${avg} / 100`;
+      v.scores.forEach((val, i) => { bars[i][0].textContent = String(val); });
+    }
+
+    prevPrompt = state.prompt;
+    prevAvg = avg;
+    prevScores = v.scores.slice();
 
     critiqueEl.textContent = v.critique[lang];
     climbBtn.textContent = ui.climb[state.ver];

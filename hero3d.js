@@ -85,6 +85,7 @@ function init(THREE) {
     uTime: { value: 0 },
     uPixelRatio: { value: 1 },
     uScale: { value: 1 },
+    uPulse: { value: 0 },
   };
 
   const nodeMat = new THREE.ShaderMaterial({
@@ -97,6 +98,7 @@ function init(THREE) {
       ${breathe}
       uniform float uPixelRatio;
       uniform float uScale;
+      uniform float uPulse;
       attribute float aSize;
       varying vec3 vColor;
       varying float vDepth;
@@ -104,8 +106,8 @@ function init(THREE) {
         vec4 mv = modelViewMatrix * vec4(breathe(position), 1.0);
         gl_Position = projectionMatrix * mv;
         float twinkle = 0.75 + 0.25 * sin(uTime * 2.0 + aRand * 40.0);
-        gl_PointSize = aSize * twinkle * 38.0 * uScale * uPixelRatio / -mv.z;
-        vColor = color;
+        gl_PointSize = aSize * twinkle * (1.0 + uPulse * 0.45) * 38.0 * uScale * uPixelRatio / -mv.z;
+        vColor = color * (1.0 + uPulse * 0.45);
         vDepth = smoothstep(-13.0, -7.0, mv.z);
       }
     `,
@@ -164,9 +166,10 @@ function init(THREE) {
       }
     `,
     fragmentShader: /* glsl */ `
+      uniform float uPulse;
       varying vec3 vColor;
       varying float vDepth;
-      void main() { gl_FragColor = vec4(vColor, mix(0.03, 0.26, vDepth)); }
+      void main() { gl_FragColor = vec4(vColor, mix(0.03, 0.26, vDepth) + uPulse * 0.22); }
     `,
   });
   const lines = new THREE.LineSegments(lineGeo, lineMat);
@@ -275,12 +278,28 @@ function init(THREE) {
 
   /* ---------------- Interaction ---------------- */
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  let pulseEnergy = 0;
+  const triggerPulse = () => {
+    if (reduced) return;
+    pulseEnergy = 1.0;
+    for (let i = 0; i < Math.min(8, P); i++) {
+      const s = signals[(Math.random() * P) | 0];
+      resetSignal(s);
+      s.speed *= 2.2;
+    }
+  };
   if (!reduced) {
     hero.addEventListener("pointermove", (e) => {
       pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
     });
     hero.addEventListener("pointerleave", () => { pointer.tx = pointer.ty = 0; });
+    hero.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      triggerPulse();
+    });
+    photo?.addEventListener("pointerenter", triggerPulse);
+    photo?.addEventListener("click", triggerPulse);
   }
 
   /* ---------------- Loop ---------------- */
@@ -292,6 +311,11 @@ function init(THREE) {
     // reduced motion: a single, genuinely static frame (re-rendered only on resize)
     const t = reduced ? 0 : clock.getElapsedTime();
     uniforms.uTime.value = t;
+    if (!reduced) {
+      pulseEnergy *= 0.94;
+      if (pulseEnergy < 0.005) pulseEnergy = 0;
+    }
+    uniforms.uPulse.value = pulseEnergy;
 
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
