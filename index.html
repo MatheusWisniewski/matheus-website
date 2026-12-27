@@ -332,83 +332,81 @@
       </div>
     </section>
 
-    <!-- EVAL HILL-CLIMBER LAB -->
+    <!-- CONTROL LAB: PID vs. NEURAL NET -->
     <section class="section" id="lab">
       <div class="container">
         <div class="section__head reveal">
           <span class="section__index mono">04</span>
-          <h2 data-i18n="lab_title">The Eval Hill-Climber</h2>
+          <h2 data-i18n="lab_title">Control lab: PID vs. a neural net</h2>
         </div>
-        <p class="lab-lead reveal" data-i18n="lab_lead">Try a generated micro-app, spot the flaws in <strong>v0</strong>, then step through an <strong>LLM-as-a-judge</strong> rubric to watch it improve — including a case where the judge gets fooled.</p>
+        <p class="lab-lead reveal" data-i18n="lab_lead">My first degree was in control and automation engineering; today I build ML systems. Here is the classic problem from both worlds: keep a pole upright on a moving cart. Tune a PID by hand, or watch a tiny neural network learn its own controller, live in your browser.</p>
 
         <div class="lab-stage reveal">
           <div class="lab-toolbar">
-            <div class="lab-prompts" role="group" aria-label="Choose a prompt" data-i18n-attr="aria-label:lab_prompts_aria">
-              <button type="button" class="lab-prompt-btn is-active" aria-pressed="true" data-prompt="timer" data-i18n="lab_p_timer">London Rain Timer</button>
-              <button type="button" class="lab-prompt-btn" aria-pressed="false" data-prompt="cards" data-i18n="lab_p_cards">7-Language Flashcard</button>
-              <button type="button" class="lab-prompt-btn" aria-pressed="false" data-prompt="coffee" data-i18n="lab_p_coffee">Espresso Ratio</button>
-              <button type="button" class="lab-prompt-btn" aria-pressed="false" data-prompt="fiber" data-i18n="lab_p_fiber">Fiber Loss · Judge Trap</button>
+            <div class="lab-seg" role="group" aria-label="Controller" data-i18n-attr="aria-label:lab_mode_aria">
+              <button type="button" class="lab-seg__btn is-active" aria-pressed="true" data-mode="pid">PID</button>
+              <button type="button" class="lab-seg__btn" aria-pressed="false" data-mode="nn" data-i18n="lab_mode_nn">Neural net</button>
             </div>
-            <div class="lab-seg" role="group" aria-label="Iteration version" data-i18n-attr="aria-label:lab_ver_aria">
-              <button type="button" class="lab-seg__btn is-active mono" aria-pressed="true" data-ver="0">v0</button>
-              <button type="button" class="lab-seg__btn mono" aria-pressed="false" data-ver="1">v1</button>
-              <button type="button" class="lab-seg__btn mono" aria-pressed="false" data-ver="2">v2</button>
+            <div class="lab-actions">
+              <button type="button" class="lab-btn lab-btn--accent" id="ctlPush" data-i18n="lab_push">Push the pole</button>
+              <button type="button" class="lab-btn" id="ctlPlay" aria-pressed="false">Pause</button>
+              <button type="button" class="lab-btn" id="ctlReset" data-i18n="lab_reset">Reset</button>
             </div>
           </div>
-
-          <p class="lab-prompt-line mono"><span class="prompt">&gt;</span> <span id="labPromptText"></span></p>
 
           <div class="lab-grid">
-            <!-- LEFT: LIVE INTERACTIVE MICRO-APP -->
-            <div class="lab-preview" id="labPreviewWrap">
-              <div class="lab-preview__bar">
-                <span class="lab-ver-badge mono" id="labVerBadge">v0 · Raw</span>
-                <span class="lab-preview__hint" data-i18n="lab_try_hint">Try clicking inside</span>
+            <div class="lab-sim">
+              <canvas id="ctlCanvas" class="lab-sim__scene" role="img" aria-label="Cart-pole simulation: a cart on a track balancing an upright pole. Use Push the pole to disturb it." data-i18n-attr="aria-label:lab_canvas_aria"></canvas>
+              <p class="lab-event" id="ctlEvent" aria-hidden="true"></p>
+              <dl class="lab-readout">
+                <div><dt data-i18n="lab_r_time">Balanced</dt><dd class="mono" id="ctlTime">0.0 s</dd></div>
+                <div><dt data-i18n="lab_r_best">Best</dt><dd class="mono" id="ctlBest">0.0 s</dd></div>
+                <div><dt data-i18n="lab_r_angle">Angle</dt><dd class="mono" id="ctlAngle">0.0°</dd></div>
+                <div><dt data-i18n="lab_r_cart">Cart</dt><dd class="mono" id="ctlX">0.00 m</dd></div>
+              </dl>
+              <div class="lab-plot">
+                <span class="lab-plot__label" data-i18n="lab_plot_label">Pole angle θ, last 10 s (dashed: ±12° fall limit)</span>
+                <canvas id="ctlPlot" aria-hidden="true"></canvas>
               </div>
-              <div class="lab-preview__body" id="labAppMount"></div>
             </div>
 
-            <!-- RIGHT: LLM-AS-A-JUDGE RUBRIC -->
-            <div class="lab-judge">
-              <div class="lab-judge__head">
-                <span class="lab-judge__label" data-i18n="lab_judge_label">LLM-as-a-Judge Rubric</span>
-                <span class="lab-score-wrap"><span class="lab-delta mono" id="labDelta" aria-hidden="true"></span><span class="lab-score mono" id="labScore" aria-live="polite">48 / 100</span></span>
-              </div>
-
-              <div class="lab-metrics">
-                <div class="lab-metric">
-                  <div class="lab-metric__top"><span data-i18n="lab_m_logic">Logic &amp; Edge Cases</span><span class="mono" id="labValLogic">45</span></div>
-                  <div class="lab-bar"><i id="labBarLogic"></i></div>
+            <div class="lab-panel">
+              <div class="lab-pane" data-pane="pid">
+                <p class="lab-formula mono">u = K<sub>p</sub>·θ + K<sub>i</sub>∫θ dt + K<sub>d</sub>·θ̇</p>
+                <p class="lab-note" data-i18n="lab_pid_note">PID only sees the pole angle θ, so nothing stops the cart drifting toward the end of the track.</p>
+                <div class="lab-presets" role="group" aria-label="Gain presets" data-i18n-attr="aria-label:lab_presets_aria">
+                  <button type="button" class="lab-chip" data-preset="slow" aria-pressed="false" data-i18n="lab_pre_slow">Sluggish</button>
+                  <button type="button" class="lab-chip" data-preset="tuned" aria-pressed="true" data-i18n="lab_pre_tuned">Tuned</button>
+                  <button type="button" class="lab-chip" data-preset="osc" aria-pressed="false" data-i18n="lab_pre_osc">Oscillating</button>
                 </div>
-                <div class="lab-metric">
-                  <div class="lab-metric__top"><span data-i18n="lab_m_ux">UX Craft</span><span class="mono" id="labValUx">42</span></div>
-                  <div class="lab-bar"><i id="labBarUx"></i></div>
-                </div>
-                <div class="lab-metric">
-                  <div class="lab-metric__top"><span data-i18n="lab_m_a11y">Accessibility</span><span class="mono" id="labValA11y">56</span></div>
-                  <div class="lab-bar"><i id="labBarA11y"></i></div>
+                <div class="lab-gains">
+                  <label class="lab-gain" for="ctlKp"><span class="lab-gain__top"><span><span class="mono">K<sub>p</sub></span> <span data-i18n="lab_kp">proportional</span></span><output class="mono" id="ctlKpOut" for="ctlKp">40</output></span><input type="range" id="ctlKp" min="0" max="120" step="1" value="40" /></label>
+                  <label class="lab-gain" for="ctlKi"><span class="lab-gain__top"><span><span class="mono">K<sub>i</sub></span> <span data-i18n="lab_ki">integral</span></span><output class="mono" id="ctlKiOut" for="ctlKi">2.0</output></span><input type="range" id="ctlKi" min="0" max="20" step="0.5" value="2" /></label>
+                  <label class="lab-gain" for="ctlKd"><span class="lab-gain__top"><span><span class="mono">K<sub>d</sub></span> <span data-i18n="lab_kd">derivative</span></span><output class="mono" id="ctlKdOut" for="ctlKd">6.0</output></span><input type="range" id="ctlKd" min="0" max="15" step="0.1" value="6" /></label>
                 </div>
               </div>
 
-              <p class="lab-critique" id="labCritique" aria-live="polite"></p>
-
-              <div class="lab-cal">
-                <span class="lab-cal__label" data-i18n="lab_cal_q">Agree with the judge?</span>
-                <div class="lab-cal__btns" role="group" aria-label="Human calibration" data-i18n-attr="aria-label:lab_cal_aria">
-                  <button type="button" class="lab-cal__btn" data-vote="up" aria-pressed="false" data-i18n="lab_cal_yes">Agree</button>
-                  <button type="button" class="lab-cal__btn" data-vote="down" aria-pressed="false" data-i18n="lab_cal_no">Disagree</button>
+              <div class="lab-pane" data-pane="nn" hidden>
+                <p class="lab-note" data-i18n="lab_nn_note">A 4→6→1 network sees the full state (x, ẋ, θ, θ̇). It starts with random weights; each generation tries 24 mutations and keeps whichever balances longest, push included.</p>
+                <canvas id="ctlNet" class="lab-net" aria-hidden="true"></canvas>
+                <div class="lab-train">
+                  <button type="button" class="btn btn--primary" id="ctlTrain">Train the network</button>
+                  <dl class="lab-train__stats">
+                    <div><dt data-i18n="lab_gen">Generation</dt><dd class="mono" id="ctlGen">0</dd></div>
+                    <div><dt data-i18n="lab_fit">Best run</dt><dd class="mono" id="ctlFit">–</dd></div>
+                  </dl>
+                </div>
+                <div class="lab-plot">
+                  <span class="lab-plot__label" data-i18n="lab_curve_label">Learning curve: seconds balanced (of 15) per generation</span>
+                  <canvas id="ctlCurve" aria-hidden="true"></canvas>
                 </div>
               </div>
-              <p class="lab-cal__note" id="labCalNote" aria-live="polite"></p>
 
-              <button type="button" class="btn btn--primary lab-climb-btn" id="labClimbBtn">Hill-climb to v1 →</button>
+              <p class="lab-status" id="ctlStatus" aria-live="polite"></p>
             </div>
           </div>
 
-          <div class="lab-footer">
-            <p class="lab-disclaimer" data-i18n="lab_disclaimer">Offline snapshot, simplified rubric. Live evals run on ai.dev/build.</p>
-            <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link lab-out" data-i18n="lab_cta_out">Try the real thing at ai.dev/build ↗</a>
-          </div>
+          <p class="lab-foot" data-i18n="lab_foot">Classic cart-pole (Barto, Sutton &amp; Anderson, 1983) simulated at 50 Hz, force limited to ±15 N. Tap the scene to push the pole.</p>
         </div>
       </div>
     </section>
@@ -452,6 +450,6 @@
   <script src="i18n.js"></script>
   <script src="script.js"></script>
   <script type="module" src="hero3d.js"></script>
-  <script type="module" src="llm-lab.js"></script>
+  <script src="control-lab.js" defer></script>
 </body>
 </html>
