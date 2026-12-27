@@ -17,7 +17,7 @@
       "t4": "Formação",
       "t5": "Idiomas",
       "t6": "Contato",
-      "t7": "Engenheiro de Software · Google DeepMind",
+      "t7": "Engenheiro de Software · Londres",
       "t8": "Olá, sou o <span class=\"nowrap\">Matheus Wisniewski.</span>",
       "t9": "Construindo as interfaces onde pessoas encontram IA de fronteira: o Google AI Studio Build e os juízes de LLM que avaliam seus apps.",
       "t10": "Meu trabalho",

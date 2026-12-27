@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
     {
@@ -98,9 +98,6 @@
       <canvas id="neural" aria-hidden="true"></canvas>
       <div class="hero__inner container">
         <div class="hero__text">
-          <p class="eyebrow mono" data-i18n="t7">
-            Software Engineer · Google DeepMind
-          </p>
           <h1 class="hero__title" data-i18n="t8">
             Hi, I'm <span class="nowrap">Matheus Wisniewski.</span>
           </h1>
@@ -123,6 +120,10 @@
           <div class="photo-ring">
             <img src="assets/matheus.jpg" alt="Portrait of Matheus Wisniewski" data-i18n-attr="alt:a4" width="600" height="600" />
           </div>
+          <p class="hero__badge">
+            <img src="assets/logos/deepmind.png" alt="" width="32" height="32" />
+            <span class="hero__badge-text"><strong>Google DeepMind</strong><span data-i18n="t7">Software Engineer · London</span></span>
+          </p>
         </div>
       </div>
     </section>
@@ -320,13 +321,13 @@
         <p class="hello__meta mono" id="helloMeta" aria-live="polite">/heh-LOH/ · English</p>
         <p class="lang-lead reveal" data-i18n="lang_lead">Four fluent (Portuguese, English, French DALF C2, Spanish) and three in progress — including Japanese, which took 1st place at the 32nd Paraná Japanese Speech Contest, and survival Polish picked up in Kraków.</p>
         <div class="lang-grid">
-          <button type="button" class="lang reveal" data-lang-idx="0" aria-pressed="false"><span class="lang__name" data-i18n="t78">Portuguese</span><span class="lang__level mono" data-i18n="t79">Native</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="1" aria-pressed="false"><span class="lang__name" data-i18n="t80">English</span><span class="lang__level mono" data-i18n="t81">Fluent · CPE</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="2" aria-pressed="false"><span class="lang__name" data-i18n="t82">French</span><span class="lang__level mono" data-i18n="t83">Fluent · DALF C2</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="3" aria-pressed="false"><span class="lang__name" data-i18n="t84">Spanish</span><span class="lang__level mono" data-i18n="t85">Fluent</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="4" aria-pressed="false"><span class="lang__name" data-i18n="t86">Japanese</span><span class="lang__level mono" data-i18n="t87">Intermediate · learning</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="5" aria-pressed="false"><span class="lang__name" data-i18n="t88">Italian</span><span class="lang__level mono" data-i18n="t89">Elementary</span></button>
-          <button type="button" class="lang reveal" data-lang-idx="6" aria-pressed="false"><span class="lang__name" data-i18n="t90">Polish</span><span class="lang__level mono" data-i18n="t89">Elementary</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="0" aria-pressed="false"><span class="lang__name" data-i18n="t78">Portuguese</span><span class="lang__level" data-i18n="t79">Native</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="1" aria-pressed="false"><span class="lang__name" data-i18n="t80">English</span><span class="lang__level" data-i18n="t81">Fluent · CPE</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="2" aria-pressed="false"><span class="lang__name" data-i18n="t82">French</span><span class="lang__level" data-i18n="t83">Fluent · DALF C2</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="3" aria-pressed="false"><span class="lang__name" data-i18n="t84">Spanish</span><span class="lang__level" data-i18n="t85">Fluent</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="4" aria-pressed="false"><span class="lang__name" data-i18n="t86">Japanese</span><span class="lang__level" data-i18n="t87">Intermediate · learning</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="5" aria-pressed="false"><span class="lang__name" data-i18n="t88">Italian</span><span class="lang__level" data-i18n="t89">Elementary</span></button>
+          <button type="button" class="lang reveal" data-lang-idx="6" aria-pressed="false"><span class="lang__name" data-i18n="t90">Polish</span><span class="lang__level" data-i18n="t89">Elementary</span></button>
         </div>
       </div>
     </section>
@@ -370,7 +371,7 @@
             <!-- RIGHT: LLM-AS-A-JUDGE RUBRIC -->
             <div class="lab-judge">
               <div class="lab-judge__head">
-                <span class="lab-judge__label mono" data-i18n="lab_judge_label">LLM-as-a-Judge Rubric</span>
+                <span class="lab-judge__label" data-i18n="lab_judge_label">LLM-as-a-Judge Rubric</span>
                 <span class="lab-score-wrap"><span class="lab-delta mono" id="labDelta" aria-hidden="true"></span><span class="lab-score mono" id="labScore" aria-live="polite">48 / 100</span></span>
               </div>
 
@@ -406,7 +407,7 @@
 
           <div class="lab-footer">
             <p class="lab-disclaimer" data-i18n="lab_disclaimer">Offline snapshot, simplified rubric. Live evals run on ai.dev/build.</p>
-            <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link mono lab-out" data-i18n="lab_cta_out">Try the real thing at ai.dev/build ↗</a>
+            <a href="https://ai.dev/build" target="_blank" rel="noopener" class="inline-link lab-out" data-i18n="lab_cta_out">Try the real thing at ai.dev/build ↗</a>
           </div>
         </div>
       </div>

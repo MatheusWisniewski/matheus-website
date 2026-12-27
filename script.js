@@ -218,7 +218,26 @@
     }
   }
 
-  /* ---------- Pointer spotlights & portrait optical sheen ---------- */
+  /* ---------- Ambient light anchored to the neural core (single light source) ---------- */
+  const heroEl = $(".hero");
+  const ringEl = $(".photo-ring");
+  if (heroEl && ringEl) {
+    const anchorLight = () => {
+      const hr = heroEl.getBoundingClientRect();
+      const r = ringEl.getBoundingClientRect();
+      heroEl.style.setProperty("--core-x", `${(r.left + r.width / 2 - hr.left).toFixed(0)}px`);
+      heroEl.style.setProperty("--core-y", `${(r.top + r.height / 2 - hr.top).toFixed(0)}px`);
+    };
+    anchorLight();
+    let lt;
+    const reAnchor = () => { clearTimeout(lt); lt = setTimeout(anchorLight, 120); };
+    window.addEventListener("resize", reAnchor);
+    window.addEventListener("load", reAnchor);
+    window.addEventListener("langchange", reAnchor);
+    document.fonts?.ready.then(reAnchor);
+  }
+
+  /* ---------- Hairline edge sheens & portrait rim light ---------- */
   const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (canHoverFine && !prefersReduced) {
     $$(".tl-item:first-child .card, .lab-stage").forEach((el) => {
@@ -239,7 +258,7 @@
       }, { passive: true });
       photoRing.addEventListener("pointerleave", () => {
         photoRing.style.setProperty("--px", "50%");
-        photoRing.style.setProperty("--py", "50%");
+        photoRing.style.setProperty("--py", "0%");
       });
     }
   }
